@@ -1,7 +1,7 @@
 ---
 title: "Недавно поняла, что мои отношения с мужчинами складываются по какому-то одинаковому сценарию"
 url: "/voprosy-i-otvety/otnosheniya-2/"
-category: "отношения"
+notitle: true
 weight: 2
 draft: false
 ---

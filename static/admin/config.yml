@@ -142,7 +142,7 @@ collections:
     fields:
       - { label: "Заголовок вопроса", name: "title", widget: "string" }
       - { label: "URL вопроса", name: "url", widget: "string" }
-      - { label: "Категория", name: "category", widget: "string", required: false }
+      - { label: "Без заголовка", name: "notitle", widget: "boolean", required: false, default: true }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
       - { label: "Ответ на вопрос", name: "body", widget: "markdown" }
