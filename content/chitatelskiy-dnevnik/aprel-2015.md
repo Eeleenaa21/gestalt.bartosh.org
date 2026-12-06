@@ -124,5 +124,3 @@ weight: 13
 выглядывала
 
 из-под каждого камня.
-
-Connect to Facebook

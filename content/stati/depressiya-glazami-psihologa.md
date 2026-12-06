@@ -114,5 +114,3 @@ weight: 8
 этого хотела.
 
 2013
-
-Connect to Facebook
