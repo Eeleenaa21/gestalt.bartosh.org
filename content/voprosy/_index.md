@@ -15,4 +15,18 @@ menu:
 
 
 
-<p style="text-align: center;">**Отношения**</p>
+<p style="text-align: center;"><b>Отношения</b></p>
+
+<p style="text-align: center;"><b>Дети</b></p>
+
+<p style="text-align: center;"><b>Взрослые дети</b></p>
+
+<p style="text-align: center;"><b>Кризисы, травмы, горе</b></p>
+
+<p style="text-align: center;"><b>Самооценка</b></p>
+
+<p style="text-align: center;"><b>Что со мной</b></p>
+
+<p style="text-align: center;"><b>Тревожность</b></p>
+
+<p style="text-align: center;"><b>Разное</b></p>
