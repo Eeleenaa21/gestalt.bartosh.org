@@ -4,7 +4,6 @@
 <section class="home-hero" aria-labelledby="home-title">
   <div class="wrap home-hero__grid">
     <div class="home-hero__text">
-      {{ with $p.greeting }}<p class="eyebrow">{{ . }}</p>{{ end }}
       <h1 id="home-title" class="home-hero__title">{{ $p.intro | markdownify }}</h1>
       {{ with $p.location }}
         <p class="home-hero__lead">{{ replace (. | markdownify) "\n" "<br>" | safeHTML }}</p>
