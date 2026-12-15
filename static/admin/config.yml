@@ -102,9 +102,9 @@ collections:
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Содержимое статьи", name: "body", widget: "markdown" }
 
-  - name: "sluchai"
+  - name: "sluchai-iz-praktiki"
     label: "Случаи из практики"
-    folder: "content/sluchai"
+    folder: "content/sluchai-iz-praktiki"
     create: true
     slug: "{{slug}}"
     sortable_fields:
