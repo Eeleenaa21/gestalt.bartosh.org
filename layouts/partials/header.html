@@ -1,9 +1,30 @@
-<header class="site-header">
-  <div class="container nav-wrap">
-    <nav class="site-nav" aria-label="Основное меню">
-      {{ range .Site.Menus.main.ByWeight }}
-        <a href="{{ .URL }}">{{ .Name }}</a>
-      {{ end }}
-    </nav>
+{{ $current := . }}
+<header class="masthead">
+  <div class="wrap masthead__top">
+    <a class="wordmark" href="/" {{ if .IsHome }}aria-current="page"{{ end }}>
+      <span class="wordmark__name">{{ .Site.Params.title }}</span>
+      <span class="wordmark__role">{{ .Site.Params.description }}</span>
+    </a>
+
+    <details class="mobile-nav">
+      <summary aria-label="Открыть меню"><span class="mobile-nav__icon" aria-hidden="true"></span><span class="mobile-nav__label">Меню</span></summary>
+      <nav aria-label="Основное меню">
+        <ul>
+          {{ range .Site.Menus.main.ByWeight }}
+            {{ $active := or (eq $current.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $current.RelPermalink .URL)) }}
+            <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    </details>
   </div>
+
+  <nav class="wrap site-nav" aria-label="Основное меню">
+    <ul>
+      {{ range .Site.Menus.main.ByWeight }}
+        {{ $active := or (eq $current.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $current.RelPermalink .URL)) }}
+        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
 </header>

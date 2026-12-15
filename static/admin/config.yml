@@ -38,7 +38,30 @@ collections:
                 fields:
                   - { label: "Название в меню", name: "name", widget: "string", default: "Главная" }
                   - { label: "Порядок в меню", name: "weight", widget: "number", default: 1, value_type: "int" }
-          - { label: "Содержимое", name: "body", widget: "markdown" }
+          - { label: "Описание (SEO)", name: "description", widget: "string", required: false }
+          - { label: "Приветствие", name: "greeting", widget: "string" }
+          - { label: "Представление (крупный заголовок)", name: "intro", widget: "string", hint: "Можно выделять **жирным** — на сайте выделенное показывается курсивом" }
+          - { label: "Фотография", name: "photo", widget: "image" }
+          - { label: "Подпись к фото (alt)", name: "photo_alt", widget: "string" }
+          - { label: "Адрес — подпись", name: "address_label", widget: "string" }
+          - { label: "Адрес", name: "address", widget: "string" }
+          - { label: "Где живу и с кем работаю", name: "location", widget: "text", hint: "Каждая строка выводится отдельной строкой" }
+          - { label: "С чем можно обратиться", name: "help", widget: "text", hint: "Абзацы разделяются пустой строкой. Первый абзац показывается крупным курсивом. Можно использовать **жирный**" }
+          - { label: "Ссылки на материалы", name: "reading", widget: "text", hint: "Абзацы разделяются пустой строкой. Ссылки в формате [текст](/адрес/)" }
+          - { label: "Формы работы — заголовок", name: "services_title", widget: "string" }
+          - label: "Формы работы"
+            name: "services"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Название", name: "name", widget: "string" }
+              - { label: "Условия", name: "details", widget: "string" }
+              - { label: "Цена", name: "price", widget: "string" }
+          - { label: "Запись — вступление", name: "contact_intro", widget: "string" }
+          - { label: "Телефон", name: "phone", widget: "string" }
+          - { label: "Телефон — примечание", name: "phone_note", widget: "string", required: false }
+          - { label: "Почта — вступление", name: "email_intro", widget: "string" }
+          - { label: "Электронная почта", name: "email", widget: "string" }
 
       - file: "content/obo-mne.md"
         label: "Обо мне"

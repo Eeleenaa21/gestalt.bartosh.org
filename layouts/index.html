@@ -1,5 +1,92 @@
 {{ define "main" }}
-  <div class="container intro">
-    {{ .Content }}
+{{ $p := .Params }}
+
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="wrap home-hero__grid">
+    <div class="home-hero__text">
+      {{ with $p.greeting }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1 id="home-title" class="home-hero__title">{{ $p.intro | markdownify }}</h1>
+      {{ with $p.location }}
+        <p class="home-hero__lead">{{ replace (. | markdownify) "\n" "<br>" | safeHTML }}</p>
+      {{ end }}
+    </div>
+
+    <figure class="home-hero__portrait">
+      {{ $img := imageConfig (printf "static%s" $p.photo) }}
+      <img src="{{ $p.photo }}" alt="{{ $p.photo_alt }}" width="{{ $img.Width }}" height="{{ $img.Height }}">
+      <figcaption class="address">
+        <span class="address__label">{{ $p.address_label }}</span>
+        <span class="address__text">{{ $p.address }}</span>
+      </figcaption>
+    </figure>
   </div>
+</section>
+
+{{ with $p.help }}
+<section class="home-help">
+  <div class="wrap home-help__grid">
+    <div class="home-help__mark" aria-hidden="true">§</div>
+    <div class="home-help__text prose-lead">{{ . | markdownify }}</div>
+  </div>
+</section>
+{{ end }}
+
+<section class="home-services band" aria-labelledby="services-title">
+  <div class="wrap home-services__grid">
+    <h2 id="services-title" class="section-title">{{ $p.services_title }}</h2>
+    <ol class="services">
+      {{ range $i, $s := $p.services }}
+        <li class="service">
+          <span class="service__num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <h3 class="service__name">{{ $s.name }}</h3>
+          <p class="service__details">{{ $s.details }}</p>
+          <p class="service__price">{{ $s.price }}</p>
+        </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+
+<section class="home-reading" aria-label="Материалы сайта">
+  <div class="wrap home-reading__grid">
+    <div class="home-reading__text">{{ $p.reading | markdownify }}</div>
+
+    <nav class="contents" aria-label="Разделы сайта">
+      <ol>
+        {{ range .Site.Menus.main.ByWeight }}
+          {{ if and (ne .URL "/") (ne .URL "/obo-mne/") }}
+            {{ $page := site.GetPage .URL }}
+            {{ with .Page }}{{ $page = . }}{{ end }}
+            <li class="contents__item">
+              <a href="{{ .URL }}">
+                <span class="contents__title">{{ .Name }}</span>
+                {{ with $page }}{{ with .Params.description }}<span class="contents__desc">{{ . }}</span>{{ end }}{{ end }}
+              </a>
+            </li>
+          {{ end }}
+        {{ end }}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="home-contact" aria-labelledby="contact-title">
+  <div class="wrap home-contact__grid">
+    <p id="contact-title" class="home-contact__intro">{{ $p.contact_intro }}</p>
+    <div class="home-contact__channels">
+      <p class="channel">
+        <a class="channel__value" href="tel:{{ replace $p.phone " " "" }}">{{ $p.phone }}</a>
+        <span class="channel__note">{{ $p.phone_note }}</span>
+      </p>
+      <p class="channel">
+        <span class="channel__note channel__note--before">{{ $p.email_intro }}</span>
+        <a class="channel__value" href="mailto:{{ $p.email }}">{{ $p.email }}</a>
+      </p>
+    </div>
+    <p class="home-contact__address">
+      <span class="address__label">{{ $p.address_label }}</span>
+      <span>{{ $p.address }}</span>
+    </p>
+  </div>
+</section>
 {{ end }}

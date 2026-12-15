@@ -3,10 +3,11 @@
   <head>
     {{ partial "head.html" . }}
   </head>
-  <body>
+  <body class="{{ if .IsHome }}is-home{{ else }}is-inner section-{{ .Section | default "page" }}{{ end }}">
+    <a class="skip-link" href="#main">К содержанию</a>
     {{ partial "header.html" . }}
 
-    <main class="page">
+    <main id="main" class="page">
       {{ block "main" . }}{{ end }}
     </main>
 
