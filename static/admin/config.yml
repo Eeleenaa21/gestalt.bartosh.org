@@ -40,9 +40,9 @@ collections:
                   - { label: "Порядок в меню", name: "weight", widget: "number", default: 1, value_type: "int" }
           - { label: "Содержимое", name: "body", widget: "markdown" }
 
-      - file: "content/about.md"
+      - file: "content/obo-mne.md"
         label: "Обо мне"
-        name: "about"
+        name: "obo-mne"
         fields:
           - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
           - { label: "URL страницы", name: "url", widget: "string", default: "/obo-mne/", required: false }
