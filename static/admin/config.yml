@@ -128,9 +128,9 @@ collections:
       - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
       - { label: "Содержимое случая", name: "body", widget: "markdown" }
 
-  - name: "voprosy"
+  - name: "voprosy-i-otvety"
     label: "Вопросы и ответы"
-    folder: "content/voprosy"
+    folder: "content/voprosy-i-otvety"
     create: true
     slug: "{{slug}}"
     sortable_fields:

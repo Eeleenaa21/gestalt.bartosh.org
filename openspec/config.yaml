@@ -18,7 +18,7 @@ context: Дети выросли и разъехались по всему ми�
   Deploy: GitHub Pages at gestalt.bartosh.org (production baseURL via --baseURL in CI).
   Content management: Decap CMS (static/admin/config.yml, admin UI at /admin/).
   Collections: pages (home, obo-mne, rasskaziki, stati index, sluchai-iz-praktiki index,
-  voprosy index, chitatelskiy-dnevnik index), stati, sluchai-iz-praktiki, voprosy,
+  voprosy index, chitatelskiy-dnevnik index), stati, sluchai-iz-praktiki, voprosy-i-otvety,
   chitatelskiy-dnevnik. Editor authenticates via GitHub OAuth, saves to repo,
   GitHub Actions rebuilds and deploys automatically.
 
