@@ -35,7 +35,7 @@ services:
     price: "Цена 120€ (sis. alv 25,5%)"
 contact_intro: "Записаться ко мне на приём можно по телефону:"
 phone: "+358 505 650 393"
-phone_note: "(WatsApp, Telegram)"
+phone_note: "(WhatsApp, Telegram)"
 whatsapp: "https://wa.me/358505650393"
 telegram: "https://t.me/Elena_Bartosh"
 email_intro: "или по электронной почте:"

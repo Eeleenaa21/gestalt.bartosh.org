@@ -75,19 +75,23 @@
 
 <section class="home-contact" aria-labelledby="contact-title">
   <div class="wrap home-contact__grid">
-    <p id="contact-title" class="home-contact__intro">{{ $p.contact_intro }}</p>
     <div class="home-contact__channels">
-      <p class="channel">
+      <div class="channel">
+        <p id="contact-title" class="channel__intro">{{ $p.contact_intro }}</p>
         <a class="channel__value" href="tel:{{ replace $p.phone " " "" }}">{{ $p.phone }}</a>
-        {{- $note := $p.phone_note | htmlEscape -}}
-        {{- with $p.whatsapp }}{{ $note = replaceRE `(?i)(wh?ats\s?app)` (printf `<a href="%s">$1</a>` (. | htmlEscape)) $note 1 }}{{ end -}}
-        {{- with $p.telegram }}{{ $note = replaceRE `(?i)(telegram)` (printf `<a href="%s">$1</a>` (. | htmlEscape)) $note 1 }}{{ end }}
-        <span class="channel__note">{{ $note | safeHTML }}</span>
-      </p>
-      <p class="channel">
-        <span class="channel__note channel__note--before">{{ $p.email_intro }}</span>
+        {{- if or $p.whatsapp $p.telegram }}
+        <span class="channel__messengers">
+          {{- with $p.whatsapp }}<a class="messenger-btn" href="{{ . }}">WhatsApp</a>{{ end -}}
+          {{- with $p.telegram }}<a class="messenger-btn" href="{{ . }}">Telegram</a>{{ end -}}
+        </span>
+        {{- else }}
+        <span class="channel__note">{{ $p.phone_note }}</span>
+        {{- end }}
+      </div>
+      <div class="channel">
+        <p class="channel__intro">{{ $p.email_intro }}</p>
         <a class="channel__value" href="mailto:{{ $p.email }}">{{ $p.email }}</a>
-      </p>
+      </div>
     </div>
     <p class="home-contact__address">
       <span class="address__label">{{ $p.address_label }}</span>

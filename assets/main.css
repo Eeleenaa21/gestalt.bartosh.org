@@ -546,8 +546,7 @@ h4 {
   margin-top: 0.4rem;
 }
 
-.messengers a,
-.channel__note a {
+.messengers a {
   color: var(--sage);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -561,8 +560,7 @@ h4 {
   font-variant-numeric: lining-nums;
 }
 
-.messengers a:hover,
-.channel__note a:hover {
+.messengers a:hover {
   color: var(--ink);
 }
 
@@ -780,46 +778,49 @@ h4 {
 /* ---------- Contact ---------- */
 
 .home-contact {
-  padding-block: var(--space-section);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
   background: var(--sage-wash);
   border-top: 1px solid color-mix(in srgb, var(--sage-soft) 40%, transparent);
 }
 
 .home-contact__grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "intro    channels"
-    ".        address";
-  gap: 2rem clamp(1.5rem, 4vw, 3rem);
-}
-
-.home-contact__intro {
-  grid-area: intro;
-  margin: 0;
-  padding-top: 0.75rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
+    "channels"
+    "address";
+  gap: 1.75rem clamp(1.5rem, 4vw, 3rem);
 }
 
 .home-contact__channels {
   grid-area: channels;
   display: grid;
-  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  row-gap: 0;
 }
 
 .channel {
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0.4rem;
+  align-items: end;
+  justify-items: start;
+}
+
+.channel__intro {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
 }
 
 .channel__value {
   font-family: var(--serif);
-  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
   line-height: 1.1;
   color: var(--ink);
   text-decoration: none;
@@ -837,18 +838,40 @@ h4 {
   background-size: 100% 1px;
 }
 
+.channel__messengers {
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.messenger-btn {
+  display: inline-block;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  color: var(--sage);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.messenger-btn:hover {
+  background: var(--sage);
+  color: var(--paper);
+}
+
 .channel__note {
+  align-self: start;
   font-size: 0.95rem;
   color: var(--muted);
 }
 
-.channel__note--before {
-  flex-basis: 100%;
-}
-
 .home-contact__address {
   grid-area: address;
-  margin: 1rem 0 0;
+  margin: 0;
   padding-top: 1.25rem;
   border-top: 1px solid color-mix(in srgb, var(--sage-soft) 50%, transparent);
   display: flex;
@@ -894,11 +917,15 @@ h4 {
 
   .home-contact__grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "channels" "address";
+    grid-template-areas: "channels" "address";
   }
 }
 
 @media (max-width: 40rem) {
+  .channel + .channel {
+    margin-top: 1.75rem;
+  }
+
   .home-hero {
     padding-top: 2.25rem;
   }
