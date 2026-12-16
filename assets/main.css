@@ -484,25 +484,22 @@ h4 {
 
 .home-hero__title {
   margin: 0;
-  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  font-family: var(--serif);
+  font-style: italic;
   font-weight: 500;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: pretty;
 }
 
 .home-hero__title strong {
   font-weight: 500;
-}
-
-.home-hero__title strong + strong,
-.home-hero__title strong:last-child {
-  font-style: italic;
   color: var(--sage);
 }
 
-.home-hero__title strong:first-child {
-  font-style: normal;
-  color: var(--ink);
+.home-hero__title strong + strong {
+  color: inherit;
 }
 
 .home-hero__lead {
@@ -559,12 +556,8 @@ h4 {
   gap: clamp(1.5rem, 4vw, 3rem);
 }
 
-.home-help__mark {
-  font-family: var(--serif);
-  font-size: clamp(3rem, 6vw, 4.5rem);
-  line-height: 0.8;
-  color: var(--sage-soft);
-  text-align: right;
+.home-help__text {
+  grid-column: 2;
 }
 
 .prose-lead p {
@@ -804,7 +797,7 @@ h4 {
 
 .channel__value {
   font-family: var(--serif);
-  font-size: clamp(1.9rem, 5vw, 3.6rem);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
   line-height: 1.1;
   color: var(--ink);
   text-decoration: none;
@@ -863,8 +856,8 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-help__mark {
-    text-align: left;
+  .home-help__text {
+    grid-column: 1;
   }
 
   .home-services__grid,
@@ -1085,19 +1078,8 @@ h4 {
   gap: 2rem;
 }
 
-.site-footer__name {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  color: var(--ink);
-}
-
-.site-footer__name .wordmark__name {
-  font-size: 1.5rem;
-}
-
 .site-footer__meta {
-  text-align: right;
+  text-align: left;
 }
 
 .site-footer__meta p {
@@ -1106,12 +1088,6 @@ h4 {
 
 .site-footer a {
   color: var(--muted);
-}
-
-@media (max-width: 40rem) {
-  .site-footer__meta {
-    text-align: left;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
