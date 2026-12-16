@@ -14,6 +14,13 @@
       <figcaption class="address">
         <span class="address__label">{{ $p.address_label }}</span>
         <span class="address__text">{{ $p.address }}</span>
+        {{- if or $p.phone $p.whatsapp $p.telegram }}
+        <span class="messengers">
+          {{- with $p.phone }}<a class="messengers__phone" href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end -}}
+          {{- with $p.whatsapp }}<a href="{{ . }}">WhatsApp</a>{{ end -}}
+          {{- with $p.telegram }}<a href="{{ . }}">Telegram</a>{{ end -}}
+        </span>
+        {{- end }}
       </figcaption>
     </figure>
   </div>
@@ -72,7 +79,10 @@
     <div class="home-contact__channels">
       <p class="channel">
         <a class="channel__value" href="tel:{{ replace $p.phone " " "" }}">{{ $p.phone }}</a>
-        <span class="channel__note">{{ $p.phone_note }}</span>
+        {{- $note := $p.phone_note | htmlEscape -}}
+        {{- with $p.whatsapp }}{{ $note = replaceRE `(?i)(wh?ats\s?app)` (printf `<a href="%s">$1</a>` (. | htmlEscape)) $note 1 }}{{ end -}}
+        {{- with $p.telegram }}{{ $note = replaceRE `(?i)(telegram)` (printf `<a href="%s">$1</a>` (. | htmlEscape)) $note 1 }}{{ end }}
+        <span class="channel__note">{{ $note | safeHTML }}</span>
       </p>
       <p class="channel">
         <span class="channel__note channel__note--before">{{ $p.email_intro }}</span>

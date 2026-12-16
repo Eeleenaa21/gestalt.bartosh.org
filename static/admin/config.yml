@@ -60,6 +60,8 @@ collections:
           - { label: "Запись — вступление", name: "contact_intro", widget: "string" }
           - { label: "Телефон", name: "phone", widget: "string" }
           - { label: "Телефон — примечание", name: "phone_note", widget: "string", required: false }
+          - { label: "Ссылка WhatsApp (слово WhatsApp в примечании)", name: "whatsapp", widget: "string", required: false }
+          - { label: "Ссылка Telegram (слово Telegram в примечании)", name: "telegram", widget: "string", required: false }
           - { label: "Почта — вступление", name: "email_intro", widget: "string" }
           - { label: "Электронная почта", name: "email", widget: "string" }
 

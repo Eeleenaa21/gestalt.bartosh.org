@@ -539,6 +539,33 @@ h4 {
   color: var(--muted);
 }
 
+.messengers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.messengers a,
+.channel__note a {
+  color: var(--sage);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.messengers .messengers__phone {
+  flex-basis: 100%;
+  color: var(--ink);
+  text-decoration: none;
+  font-variant-numeric: lining-nums;
+}
+
+.messengers a:hover,
+.channel__note a:hover {
+  color: var(--ink);
+}
+
 /* ---------- Help / editorial lead ---------- */
 
 .home-help {
