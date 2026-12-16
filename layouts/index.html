@@ -3,12 +3,10 @@
 
 <section class="home-hero" aria-labelledby="home-title">
   <div class="wrap home-hero__grid">
-    <div class="home-hero__text">
-      <h1 id="home-title" class="home-hero__title">{{ $p.intro | markdownify }}</h1>
-      {{ with $p.location }}
-        <p class="home-hero__lead">{{ replace (. | markdownify) "\n" "<br>" | safeHTML }}</p>
-      {{ end }}
-    </div>
+    <h1 id="home-title" class="home-hero__title">{{ $p.intro | markdownify }}</h1>
+    {{ with $p.location }}
+      <p class="home-hero__lead">{{ replace (. | markdownify) "\n" "<br>" | safeHTML }}</p>
+    {{ end }}
 
     <figure class="home-hero__portrait">
       {{ $img := imageConfig (printf "static%s" $p.photo) }}

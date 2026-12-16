@@ -451,8 +451,20 @@ h4 {
 .home-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: end;
+  grid-template-rows: 1fr auto auto;
+  grid-template-areas:
+    ".     photo"
+    "title photo"
+    "lead  photo";
+  column-gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.home-hero__title {
+  grid-area: title;
+}
+
+.home-hero__lead {
+  grid-area: lead;
 }
 
 .eyebrow {
@@ -504,6 +516,8 @@ h4 {
 }
 
 .home-hero__portrait {
+  grid-area: photo;
+  align-self: end;
   margin: 0;
   justify-self: end;
   width: 100%;
@@ -834,7 +848,15 @@ h4 {
 @media (max-width: 56rem) {
   .home-hero__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
-    align-items: start;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "title photo"
+      "lead  photo"
+      ".     photo";
+  }
+
+  .home-hero__portrait {
+    align-self: start;
   }
 
   .home-help__grid {
@@ -866,22 +888,20 @@ h4 {
     padding-top: 2.25rem;
   }
 
+  /* На первом экране телефона фото стоит перед h1 (4.17) */
   .home-hero__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "photo"
+      "title"
+      "lead";
   }
 
   .home-hero__portrait {
     justify-self: start;
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: end;
-    max-width: none;
-  }
-
-  .home-hero__portrait .address {
-    margin-top: 0;
+    max-width: 16rem;
+    margin-bottom: 2.25rem;
   }
 
   .services {
