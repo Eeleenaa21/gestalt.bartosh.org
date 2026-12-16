@@ -495,11 +495,6 @@ h4 {
 
 .home-hero__title strong {
   font-weight: 500;
-  color: var(--sage);
-}
-
-.home-hero__title strong + strong {
-  color: inherit;
 }
 
 .home-hero__lead {
