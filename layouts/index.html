@@ -12,15 +12,15 @@
       {{ $img := imageConfig (printf "static%s" $p.photo) }}
       <img src="{{ $p.photo }}" alt="{{ $p.photo_alt }}" width="{{ $img.Width }}" height="{{ $img.Height }}">
       <figcaption class="address">
-        <span class="address__label">{{ $p.address_label }}</span>
-        <span class="address__text">{{ $p.address }}</span>
         {{- if or $p.phone $p.whatsapp $p.telegram }}
         <span class="messengers">
           {{- with $p.phone }}<a class="messengers__phone" href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end -}}
-          {{- with $p.whatsapp }}<a href="{{ . }}">WhatsApp</a>{{ end -}}
-          {{- with $p.telegram }}<a href="{{ . }}">Telegram</a>{{ end -}}
+          {{- with $p.whatsapp }}<a class="messenger-btn messenger-btn--small" href="{{ . }}">WhatsApp</a>{{ end -}}
+          {{- with $p.telegram }}<a class="messenger-btn messenger-btn--small" href="{{ . }}">Telegram</a>{{ end -}}
         </span>
         {{- end }}
+        <span class="address__label">{{ $p.address_label }}</span>
+        <span class="address__text">{{ with $p.address_map }}<a class="address__link" href="{{ . }}">{{ $p.address }}</a>{{ else }}{{ $p.address }}{{ end }}</span>
       </figcaption>
     </figure>
   </div>
@@ -95,7 +95,7 @@
     </div>
     <p class="home-contact__address">
       <span class="address__label">{{ $p.address_label }}</span>
-      <span>{{ $p.address }}</span>
+      <span>{{ with $p.address_map }}<a class="address__link" href="{{ . }}">{{ $p.address }}</a>{{ else }}{{ $p.address }}{{ end }}</span>
     </p>
   </div>
 </section>

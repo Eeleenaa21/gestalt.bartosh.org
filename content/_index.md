@@ -13,6 +13,7 @@ photo: "/images/alena-bartosh.jpg"
 photo_alt: "Фотография Елены Бартош"
 address_label: "Адрес кабинета:"
 address: "Espoo, Taivalmäki 9 (metro Niittykumpu)"
+address_map: "https://www.google.com/maps/search/?api=1&query=Taivalm%C3%A4ki+9%2C+02200+Espoo"
 location: |-
   Живу и работаю в Финляндии, в городе Хельсинки.
   Местных жителей принимаю очно. С иногородними работаю онлайн.

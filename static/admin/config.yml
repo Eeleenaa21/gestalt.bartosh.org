@@ -45,6 +45,7 @@ collections:
           - { label: "Подпись к фото (alt)", name: "photo_alt", widget: "string" }
           - { label: "Адрес — подпись", name: "address_label", widget: "string" }
           - { label: "Адрес", name: "address", widget: "string" }
+          - { label: "Адрес — ссылка на карту", name: "address_map", widget: "string", required: false }
           - { label: "Где живу и с кем работаю", name: "location", widget: "text", hint: "Каждая строка выводится отдельной строкой" }
           - { label: "С чем можно обратиться", name: "help", widget: "text", hint: "Абзацы разделяются пустой строкой. Первый абзац показывается крупным курсивом. Можно использовать **жирный**" }
           - { label: "Ссылки на материалы", name: "reading", widget: "text", hint: "Абзацы разделяются пустой строкой. Ссылки в формате [текст](/адрес/)" }
