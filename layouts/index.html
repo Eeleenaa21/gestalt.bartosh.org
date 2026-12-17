@@ -57,12 +57,9 @@
       <ol>
         {{ range .Site.Menus.main.ByWeight }}
           {{ if and (ne .URL "/") (ne .URL "/obo-mne/") }}
-            {{ $page := site.GetPage .URL }}
-            {{ with .Page }}{{ $page = . }}{{ end }}
             <li class="contents__item">
               <a href="{{ .URL }}">
                 <span class="contents__title">{{ .Name }}</span>
-                {{ with $page }}{{ with .Params.description }}<span class="contents__desc">{{ . }}</span>{{ end }}{{ end }}
               </a>
             </li>
           {{ end }}
