@@ -726,36 +726,24 @@ h4 {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: contents;
   border-top: 1px solid var(--ink);
 }
 
 .contents__item {
-  counter-increment: contents;
   border-bottom: 1px solid var(--rule);
 }
 
 .contents__item a {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "num title arrow"
-    ".   desc  arrow";
+    "title arrow"
+    "desc  arrow";
   align-items: baseline;
   column-gap: 0.5rem;
   padding: 1.35rem 0;
   text-decoration: none;
   color: var(--ink);
-}
-
-.contents__item a::before {
-  content: counter(contents, decimal-leading-zero);
-  grid-area: num;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .contents__item a::after {
@@ -974,10 +962,6 @@ h4 {
   .service + .service {
     padding-top: 2.25rem;
     border-top: 1px solid var(--rule);
-  }
-
-  .contents__item a {
-    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   }
 }
 
