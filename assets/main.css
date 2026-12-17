@@ -256,7 +256,6 @@ h4 {
 
 .eyebrow,
 .address__label,
-.service__num,
 .section-title,
 .site-nav a,
 .mobile-nav__label,
@@ -671,13 +670,6 @@ h4 {
 .service:first-child {
   padding-left: 0;
   border-left: 0;
-}
-
-.service__num {
-  display: block;
-  color: var(--muted);
-  font-weight: 500;
-  margin-bottom: 0.9rem;
 }
 
 .service__name {

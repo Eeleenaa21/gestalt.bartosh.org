@@ -38,9 +38,8 @@
   <div class="wrap home-services__grid">
     <h2 id="services-title" class="section-title">{{ $p.services_title }}</h2>
     <ol class="services">
-      {{ range $i, $s := $p.services }}
+      {{ range $s := $p.services }}
         <li class="service">
-          <span class="service__num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
           <h3 class="service__name">{{ $s.name }}</h3>
           <p class="service__details">{{ $s.details }}</p>
           <p class="service__price">{{ $s.price }}</p>
