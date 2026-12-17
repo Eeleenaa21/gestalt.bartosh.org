@@ -704,9 +704,6 @@ h4 {
 
 .home-reading__text p {
   margin: 0 0 1.25rem;
-}
-
-.home-reading__text p:first-child {
   font-family: var(--serif);
   font-size: clamp(1.4rem, 2.3vw, 1.75rem);
   line-height: 1.35;
