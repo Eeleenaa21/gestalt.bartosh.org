@@ -41,6 +41,7 @@ collections:
           - { label: "Описание (SEO)", name: "description", widget: "string", required: false }
           - { label: "Приветствие", name: "greeting", widget: "string" }
           - { label: "Представление (крупный заголовок)", name: "intro", widget: "string", hint: "Можно выделять **жирным** — на сайте выделенное показывается курсивом" }
+          - { label: "Где живу (под представлением)", name: "intro_location", widget: "string" }
           - { label: "Фотография", name: "photo", widget: "image" }
           - { label: "Подпись к фото (alt)", name: "photo_alt", widget: "string" }
           - { label: "Адрес — подпись", name: "address_label", widget: "string" }

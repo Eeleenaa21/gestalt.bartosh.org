@@ -3,7 +3,10 @@
 
 <section class="home-hero" aria-labelledby="home-title">
   <div class="wrap home-hero__grid">
-    <h1 id="home-title" class="home-hero__title">{{ $p.intro | markdownify }}</h1>
+    <div class="home-hero__intro">
+      <h1 id="home-title" class="home-hero__title">{{ $p.intro | markdownify }}</h1>
+      {{ with $p.intro_location }}<p class="home-hero__place">{{ . | markdownify }}</p>{{ end }}
+    </div>
     {{ with $p.location }}
       <p class="home-hero__lead">{{ replace (. | markdownify) "\n" "<br>" | safeHTML }}</p>
     {{ end }}

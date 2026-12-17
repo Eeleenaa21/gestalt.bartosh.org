@@ -9,13 +9,13 @@ menu:
 
 greeting: "Здравствуйте!"
 intro: "Меня зовут **Елена Бартош**. Я **семейный консультант, гештальт-терапевт**."
+intro_location: "Живу и работаю в Финляндии, в городе Хельсинки."
 photo: "/images/alena-bartosh.jpg"
 photo_alt: "Фотография Елены Бартош"
 address_label: "Адрес кабинета:"
 address: "Espoo, Taivalmäki 9 (metro Niittykumpu)"
 address_map: "https://maps.app.goo.gl/FWw6XJs2if5FjuuEA"
 location: |-
-  Живу и работаю в Финляндии, в городе Хельсинки.
   Местных жителей принимаю очно. С иногородними работаю онлайн.
   Мои клиенты — люди, живущие в разных странах и говорящие по-русски.
 help: |-
