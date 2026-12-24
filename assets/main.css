@@ -1056,12 +1056,17 @@ h4 {
 }
 
 .about-chapter__text {
-  max-width: var(--measure);
   text-wrap: pretty;
 }
 
+/* кегль как у .home-reading__text на главной */
 .about-chapter__text p {
   margin: 0 0 1.25em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.35;
+  font-variant-numeric: lining-nums;
   white-space: pre-line;
 }
 
