@@ -1,0 +1,23 @@
+{{- /*
+  Страница внутри случая или цикла: номер, текст, соседние страницы.
+  Параметры: page, replicas, unit («Часть», «История»), prevLabel, nextLabel, label, allLabel.
+*/ -}}
+{{ $near := partial "case-siblings.html" .page }}
+{{ $parent := .page.Parent }}
+<article class="article case">
+  <header class="article__head">
+    <p class="eyebrow"><a href="{{ $parent.RelPermalink }}">{{ $parent.Title }}</a></p>
+    <h1>{{ .page.Title }}</h1>
+    <p class="case__number">{{ .unit }} {{ $near.number }} из {{ $near.total }}</p>
+  </header>
+
+  <div class="content-block">
+    {{ partial "case-text.html" (dict "content" .page.Content "replicas" .replicas) }}
+  </div>
+
+  {{ partial "case-nav.html" (dict
+    "label" .label
+    "prev" $near.prev "prevLabel" .prevLabel
+    "next" $near.next "nextLabel" .nextLabel
+    "all" $parent "allLabel" .allLabel) }}
+</article>

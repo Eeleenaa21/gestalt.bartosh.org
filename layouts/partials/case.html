@@ -1,0 +1,18 @@
+{{/* Страница случая. Общая для обычных случаев и для «Спасения на водах», у которого есть вложенные истории */}}
+{{ $near := partial "case-siblings.html" . }}
+<article class="article case">
+  <header class="article__head">
+    <p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="content-block">
+    {{ partial "case-text.html" (dict "content" .Content "replicas" true) }}
+  </div>
+
+  {{ partial "case-nav.html" (dict
+    "label" "Другие случаи"
+    "prev" $near.prev "prevLabel" "Предыдущий"
+    "next" $near.next "nextLabel" "Следующий"
+    "all" .Parent "allLabel" "Все случаи") }}
+</article>

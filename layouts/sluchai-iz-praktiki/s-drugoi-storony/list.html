@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $near := partial "case-siblings.html" . }}
+<article class="article case">
+  <header class="article__head">
+    <p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="case-series__intro">
+    {{ .Content }}
+  </div>
+
+  <ol class="case-series">
+    {{ range $i, $part := .Pages.ByWeight }}
+      <li>
+        <a class="case-series__link" href="{{ .RelPermalink }}">
+          <span class="case-series__number">Часть {{ add $i 1 }}</span>
+          <span class="case-series__title">{{ .Title }}</span>
+          {{/* иллюстрация есть не у всех частей; alt пустой: рядом стоит название */}}
+          {{ range findRE `<img[^>]*>` .Content 1 }}
+            {{ partial "case-img.html" . | replaceRE `alt="[^"]*"` `alt=""` | safeHTML }}
+          {{ end }}
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+
+  {{ partial "case-nav.html" (dict
+    "label" "Другие случаи"
+    "prev" $near.prev "prevLabel" "Предыдущий"
+    "next" $near.next "nextLabel" "Следующий"
+    "all" .Parent "allLabel" "Все случаи") }}
+</article>
+{{ end }}

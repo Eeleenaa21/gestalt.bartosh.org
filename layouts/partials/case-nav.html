@@ -1,0 +1,16 @@
+{{/* Параметры: label, prev, next, prevLabel, nextLabel — соседние страницы; all, allLabel — ссылка на список */}}
+<nav class="article-nav" aria-label="{{ .label }}">
+  {{ with .prev }}
+    <a class="article-nav__link article-nav__link--prev" rel="prev" href="{{ .RelPermalink }}">
+      <span class="article-nav__label">← {{ $.prevLabel }}</span>
+      <span class="article-nav__title">{{ .Title }}</span>
+    </a>
+  {{ end }}
+  {{ with .next }}
+    <a class="article-nav__link article-nav__link--next" rel="next" href="{{ .RelPermalink }}">
+      <span class="article-nav__label">{{ $.nextLabel }} →</span>
+      <span class="article-nav__title">{{ .Title }}</span>
+    </a>
+  {{ end }}
+  <a class="article-nav__all" href="{{ .all.RelPermalink }}">{{ .allLabel }}</a>
+</nav>

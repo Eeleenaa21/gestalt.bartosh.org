@@ -1,0 +1,10 @@
+{{- /* Тег <img> из markdown с добавленными размерами файла, чтобы текст не прыгал при загрузке */ -}}
+{{ $img := . }}
+{{ range findRESubmatch `src="([^"]+)"` . 1 }}
+  {{ $file := print "static" (index . 1) }}
+  {{ if fileExists $file }}
+    {{ $size := imageConfig $file }}
+    {{ $img = replace $img "<img " (printf `<img width="%d" height="%d" ` $size.Width $size.Height) }}
+  {{ end }}
+{{ end }}
+{{ return $img }}

@@ -1,0 +1,16 @@
+{{- /*
+  Соседние страницы и номер страницы в её разделе, по weight.
+  .Pages включает и вложенный раздел, поэтому цикл «С другой стороны» стоит в ряду случаев последним.
+*/ -}}
+{{ $pages := .Parent.Pages.ByWeight }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ $number := 0 }}
+{{ range $i, $p := $pages }}
+  {{ if eq $p.RelPermalink $.RelPermalink }}
+    {{ $number = add $i 1 }}
+    {{ if $i }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+    {{ if lt $number (len $pages) }}{{ $next = index $pages $number }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return dict "prev" $prev "next" $next "number" $number "total" (len $pages) }}
