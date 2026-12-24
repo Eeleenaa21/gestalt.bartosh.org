@@ -1,0 +1,31 @@
+{{/* lead — только если первый абзац настоящий текст, а не повтор заголовка или номер главки */}}
+{{ $lead := false }}
+{{ range findRE `(?s)^\s*<p>.*?</p>` .Content 1 }}
+  {{ $lead = gt (. | plainify | countrunes) 60 }}
+{{ end }}
+<article class="article">
+  <header class="article__head">
+    {{ with .CurrentSection }}<p class="eyebrow"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="content-block{{ if $lead }} content-block--lead{{ end }}">
+    {{ .Content }}
+  </div>
+
+  <nav class="article-nav" aria-label="Другие статьи">
+    {{/* по возрастанию weight: NextInSection — предыдущая в списке, PrevInSection — следующая */}}
+    {{ with .NextInSection }}
+      <a class="article-nav__link article-nav__link--prev" rel="prev" href="{{ .RelPermalink }}">
+        <span class="article-nav__label">← Предыдущая</span>
+        <span class="article-nav__title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with .PrevInSection }}
+      <a class="article-nav__link article-nav__link--next" rel="next" href="{{ .RelPermalink }}">
+        <span class="article-nav__label">Следующая →</span>
+        <span class="article-nav__title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with .CurrentSection }}<a class="article-nav__all" href="{{ .RelPermalink }}">Все статьи</a>{{ end }}
+  </nav>
+</article>

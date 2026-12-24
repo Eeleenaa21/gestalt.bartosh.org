@@ -1266,6 +1266,218 @@ h4 {
   }
 }
 
+/* ==========================================================================
+   Articles
+   ========================================================================== */
+
+/* ---------- Article ---------- */
+
+.article {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-section);
+}
+
+.article__head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.article__head .eyebrow {
+  margin-bottom: 1.25rem;
+}
+
+.article__head .eyebrow a {
+  text-decoration: none;
+}
+
+.article__head h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+}
+
+.article .content-block {
+  line-height: 1.75;
+}
+
+.content-block--lead > p:first-child {
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+
+/* буквица на две строки: высота блока меньше 2 × 1.6em, чтобы третья строка не сдвигалась */
+.content-block--lead > p:first-child::first-letter {
+  float: left;
+  padding: 0.07em 0.09em 0 0;
+  font-family: var(--serif);
+  font-size: 3.5em;
+  line-height: 0.8;
+  color: var(--sage);
+}
+
+.article .content-block img {
+  width: 100%;
+}
+
+/* ---------- Previous / next ---------- */
+
+.article-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--ink);
+}
+
+.article-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.35rem 0 1.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.article-nav__link--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.article-nav__label,
+.article-nav__all,
+.article-index p > a:last-child {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.article-nav__title {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  transition: color 0.2s ease;
+}
+
+.article-nav__link:hover .article-nav__title {
+  color: var(--sage);
+}
+
+.article-nav__all {
+  grid-column: 1 / -1;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  text-decoration: none;
+}
+
+.article-nav__all:hover,
+.article-index p > a:last-child:hover {
+  color: var(--ink);
+}
+
+/* ---------- List: manual markdown laid out as contents ---------- */
+
+.article-index {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding-block: clamp(3rem, 7vw, 6rem) var(--space-section);
+}
+
+.article-index > * {
+  grid-column: 2;
+  margin: 0;
+}
+
+.article-index > h1 {
+  grid-column: 1;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 1.08;
+}
+
+.article-index > p {
+  padding-bottom: 1.75rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+.article-index > h2 {
+  grid-column: 1;
+  padding: 1.5rem clamp(1.5rem, 4vw, 3.5rem) 1.75rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.12;
+}
+
+.article-index > h2 + p {
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.article-index > h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.article-index > h2 a:hover {
+  color: var(--sage);
+}
+
+.article-index p > a:last-child {
+  white-space: nowrap;
+}
+
+.article-index img {
+  width: 11rem;
+  filter: saturate(0.88);
+}
+
+@media (max-width: 56rem) {
+  .article-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article-index > *,
+  .article-index > h1,
+  .article-index > h2 {
+    grid-column: 1;
+  }
+
+  .article-index > h1 {
+    margin-bottom: 1.75rem;
+  }
+
+  .article-index > h2 {
+    padding: 1.5rem 0 0.75rem;
+  }
+
+  .article-index > h2 + p {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .article-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article-nav__link--next {
+    grid-column: 1;
+  }
+
+  .article-nav__link + .article-nav__link--next {
+    border-top: 1px solid var(--rule);
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
