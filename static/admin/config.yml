@@ -39,16 +39,15 @@ collections:
                   - { label: "Название в меню", name: "name", widget: "string", default: "Главная" }
                   - { label: "Порядок в меню", name: "weight", widget: "number", default: 1, value_type: "int" }
           - { label: "Описание (SEO)", name: "description", widget: "string", required: false }
-          - { label: "Приветствие", name: "greeting", widget: "string" }
-          - { label: "Представление (крупный заголовок)", name: "intro", widget: "string", hint: "Можно выделять **жирным** — на сайте выделенное показывается курсивом" }
+          - { label: "Представление (крупный заголовок)", name: "intro", widget: "string", hint: "Знаки ** на сайте не видны и текст не выделяют" }
           - { label: "Где живу (под представлением)", name: "intro_location", widget: "string" }
           - { label: "Фотография", name: "photo", widget: "image" }
           - { label: "Подпись к фото (alt)", name: "photo_alt", widget: "string" }
           - { label: "Адрес — подпись", name: "address_label", widget: "string" }
           - { label: "Адрес", name: "address", widget: "string" }
           - { label: "Адрес — ссылка на карту", name: "address_map", widget: "string", required: false }
-          - { label: "Где живу и с кем работаю", name: "location", widget: "text", hint: "Каждая строка выводится отдельной строкой" }
-          - { label: "С чем можно обратиться", name: "help", widget: "text", hint: "Абзацы разделяются пустой строкой. Первый абзац показывается крупным курсивом. Можно использовать **жирный**" }
+          - { label: "С кем работаю", name: "location", widget: "text", hint: "Показывается курсивом. Каждая строка выводится отдельной строкой" }
+          - { label: "С чем можно обратиться", name: "help", widget: "text", hint: "Абзацы разделяются пустой строкой. Первый абзац показывается прямым шрифтом, следующие — курсивом. Знаки ** на сайте не видны и текст не выделяют" }
           - { label: "Ссылки на материалы", name: "reading", widget: "text", hint: "Абзацы разделяются пустой строкой. Ссылки в формате [текст](/адрес/)" }
           - { label: "Формы работы — заголовок", name: "services_title", widget: "string" }
           - label: "Формы работы"
@@ -61,9 +60,9 @@ collections:
               - { label: "Цена", name: "price", widget: "string" }
           - { label: "Запись — вступление", name: "contact_intro", widget: "string" }
           - { label: "Телефон", name: "phone", widget: "string" }
-          - { label: "Телефон — примечание", name: "phone_note", widget: "string", required: false }
-          - { label: "Ссылка WhatsApp (слово WhatsApp в примечании)", name: "whatsapp", widget: "string", required: false }
-          - { label: "Ссылка Telegram (слово Telegram в примечании)", name: "telegram", widget: "string", required: false }
+          - { label: "Телефон — примечание", name: "phone_note", widget: "string", required: false, hint: "Показывается, только если поля ссылок WhatsApp и Telegram оба пустые" }
+          - { label: "Ссылка для кнопки WhatsApp", name: "whatsapp", widget: "string", required: false, hint: "Если поле пустое, кнопки на сайте не будет" }
+          - { label: "Ссылка для кнопки Telegram", name: "telegram", widget: "string", required: false, hint: "Если поле пустое, кнопки на сайте не будет" }
           - { label: "Почта — вступление", name: "email_intro", widget: "string" }
           - { label: "Электронная почта", name: "email", widget: "string" }
 
