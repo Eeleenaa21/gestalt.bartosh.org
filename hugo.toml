@@ -3,7 +3,7 @@ title = "Елена Бартош | Гештальт-терапевт"
 summarylength = 15
 enableEmoji = true
 enableRobotsTXT = false
-disableKinds = ["RSS", "404", "taxonomy", "term"]
+disableKinds = ["RSS", "taxonomy", "term"]
 
 [params]
 title = "Елена Бартош"
