@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="diary-entry">
+  <header class="diary-entry__head">
+    {{ with .CurrentSection }}<p class="eyebrow"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="content-block">
+    {{ .Content }}
+  </div>
+
+  <nav class="diary-nav" aria-label="Другие записи">
+    {{/* weight растёт от новых к старым: PrevInSection — более ранний период, NextInSection — более поздний */}}
+    {{ with .PrevInSection }}
+      <a class="diary-nav__link" rel="prev" href="{{ .RelPermalink }}">
+        <span class="diary-nav__label">← Раньше</span>
+        <span class="diary-nav__period">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with .NextInSection }}
+      <a class="diary-nav__link diary-nav__link--next" rel="next" href="{{ .RelPermalink }}">
+        <span class="diary-nav__label">Позже →</span>
+        <span class="diary-nav__period">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with .CurrentSection }}<a class="diary-nav__all" href="{{ .RelPermalink }}">Все записи</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

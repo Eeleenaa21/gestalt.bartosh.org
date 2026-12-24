@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- /*
+  Миниатюры в markdown разделены строкой «**». Текст не меняется: разделитель убирается здесь,
+  каждая миниатюра выводится отдельным фрагментом. Всё до первого «**» — вступление.
+*/ -}}
+{{ $mark := "<!--miniature-->" }}
+{{ $html := .Content }}
+{{ $html = replaceRE `<p>\*\*\s*</p>` $mark $html }}
+{{ $html = replaceRE `<p>\*\*(<br\s*/?>)?\s+` (print $mark "<p>") $html }}
+{{ $parts := split $html $mark }}
+
+<article class="literary">
+  {{ partial "literary-head.html" (dict "title" .Title "description" .Params.description "content" (index $parts 0)) }}
+
+  <div class="wrap">
+    <div class="miniatures">
+      {{ range $i, $miniature := after 1 $parts }}
+        {{ if $i }}<hr>{{ end }}
+        <div class="miniature">{{ trim $miniature "\n " | safeHTML }}</div>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ end }}

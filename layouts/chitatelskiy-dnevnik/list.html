@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="literary">
+  {{ partial "literary-head.html" (dict "title" .Title "description" .Params.description "content" .Content) }}
+
+  <div class="wrap">
+    <ol class="diary">
+      {{ range .Pages.ByWeight }}
+        {{/* анонс — начало записи; элементы списка и линии в нём выводятся обычными абзацами */}}
+        {{ $summary := .Summary | replaceRE `<hr\s*/?>|</?[ou]l[^>]*>` "" | replaceRE `<(/?)li>` "<${1}p>" }}
+        {{ if .Truncated }}{{ $summary = replaceRE `([^.!?…)])\s*</p>\s*$` "${1}…</p>" $summary }}{{ end }}
+        <li class="diary__item">
+          <h2 class="diary__period"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <div class="diary__excerpt">
+            {{ $summary | safeHTML }}
+            <a class="diary__more" href="{{ .RelPermalink }}" aria-label="{{ .Title }}: читать дальше">читать дальше</a>
+          </div>
+        </li>
+      {{ end }}
+    </ol>
+  </div>
+</div>
+{{ end }}

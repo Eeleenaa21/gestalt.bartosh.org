@@ -1060,29 +1060,210 @@ h4 {
   font-style: normal;
 }
 
-.articles-list {
-  margin-top: 3rem;
+/* ==========================================================================
+   Literary pages: miniatures and reading diary
+   (hero grid and portrait are shared with Home)
+   ========================================================================== */
+
+.literary {
+  padding-bottom: var(--space-section);
+}
+
+.literary-head {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.literary-head h1,
+.diary-entry__head h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 1.08;
+}
+
+.literary-head__description {
+  margin: 0.9rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--muted);
+}
+
+.literary-head__text {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.literary-head__text p {
+  margin: 0;
+}
+
+.literary-head__text p + p {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Miniatures ---------- */
+
+.miniatures {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.miniatures hr {
+  width: 4rem;
+  margin: clamp(2.75rem, 6vw, 4.5rem) auto;
+  border: 0;
+  border-top: 1px solid var(--sage-soft);
+}
+
+.miniature {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.miniature p {
+  margin: 0;
+}
+
+.miniature p + p {
+  margin-top: 1rem;
+}
+
+/* ---------- Diary archive ---------- */
+
+.diary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--ink);
 }
 
-.article-item {
-  padding: 1.5rem 0;
+.diary__item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
   border-bottom: 1px solid var(--rule);
 }
 
-.article-item h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.75rem;
+.diary__period {
+  margin: 0;
+  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
 }
 
-.article-item h2 a {
+.diary__period a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.article-item p {
-  margin: 0;
+.diary__period a:hover {
+  color: var(--sage);
+}
+
+.diary__excerpt {
+  max-width: var(--measure);
   color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.diary__excerpt p {
+  margin: 0 0 0.5rem;
+}
+
+.diary__more,
+.diary-nav__label,
+.diary-nav__all {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  text-decoration: none;
+}
+
+.diary__more:hover,
+.diary-nav__all:hover {
+  color: var(--ink);
+}
+
+/* ---------- Diary entry ---------- */
+
+.diary-entry {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-section);
+}
+
+.diary-entry__head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.diary-entry__head .eyebrow {
+  margin-bottom: 1.25rem;
+}
+
+.diary-entry__head .eyebrow a {
+  text-decoration: none;
+}
+
+.diary-entry__head h1 {
+  font-variant-numeric: lining-nums;
+}
+
+.diary-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--ink);
+}
+
+.diary-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.35rem 0 1.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.diary-nav__link--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.diary-nav__period {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.15;
+  font-variant-numeric: lining-nums;
+  transition: color 0.2s ease;
+}
+
+.diary-nav__link:hover .diary-nav__period {
+  color: var(--sage);
+}
+
+.diary-nav__all {
+  grid-column: 1 / -1;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .diary__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Footer ---------- */

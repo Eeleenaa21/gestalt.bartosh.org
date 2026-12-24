@@ -1,0 +1,29 @@
+{{- /*
+  Начало литературной страницы на сетке hero главной: заголовок и вступление слева, портрет справа.
+  Параметры: title, description (необязательно), content — HTML вступления.
+  Фото вставлено в markdown отдельным абзацем; здесь оно только переносится в колонку портрета.
+*/ -}}
+{{ $text := .content }}
+{{ $photo := "" }}
+{{ range findRE `<p>\s*<img[^>]*>\s*</p>` $text 1 }}
+  {{ $photo = . }}
+  {{ $text = replace $text . "" 1 }}
+{{ end }}
+{{ range findRE `src="[^"]+"` $photo 1 }}
+  {{ $file := printf "static%s" (. | replaceRE `^src="|"$` "") }}
+  {{ if fileExists $file }}
+    {{ $img := imageConfig $file }}
+    {{ $photo = replace $photo "<img " (printf `<img width="%d" height="%d" ` $img.Width $img.Height) }}
+  {{ end }}
+{{ end }}
+
+<header class="home-hero literary-head">
+  <div class="wrap{{ if $photo }} home-hero__grid{{ end }}">
+    <div class="home-hero__intro">
+      <h1>{{ .title }}</h1>
+      {{ with .description }}<p class="literary-head__description">{{ . }}</p>{{ end }}
+    </div>
+    <div class="home-hero__lead literary-head__text">{{ $text | safeHTML }}</div>
+    {{ with $photo }}<figure class="home-hero__portrait">{{ replaceRE `</?p>` "" . | safeHTML }}</figure>{{ end }}
+  </div>
+</header>
