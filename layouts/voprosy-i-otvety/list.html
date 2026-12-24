@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $faq := partialCached "faq-topics.html" . .RelPermalink }}
+<div class="wrap faq">
+  <header class="faq__head">
+    <h1>{{ .Title }}</h1>
+    <div class="faq__intro">
+      {{ $faq.intro }}
+      {{ with $faq.topics }}
+        <nav class="faq-toc" aria-label="Темы вопросов">
+          <ul>
+            {{ range . }}<li><a href="#{{ .id }}">{{ .name }}</a></li>
+            {{ end }}
+          </ul>
+        </nav>
+      {{ end }}
+    </div>
+  </header>
+
+  {{ range $faq.topics }}
+    <section class="faq-topic" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+      <h2 id="{{ .id }}-title">{{ .name }}</h2>
+      <div class="faq-topic__questions">{{ .questions }}</div>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

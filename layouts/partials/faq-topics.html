@@ -1,0 +1,15 @@
+{{- /*
+  Разбирает ручной список вопросов (_index.md): тема — абзац целиком из жирного текста,
+  под ней вопросы-ссылки. Возвращает intro (текст до первой темы) и topics: name, id, questions.
+  Контекст — раздел voprosy-i-otvety.
+*/ -}}
+{{- $heading := `(?s)<p[^>]*>\s*<(?:b|strong)>([^<]*)</(?:b|strong)>\s*</p>` -}}
+{{- $break := "<!--faq-topic-->" -}}
+{{- $parts := split (replaceRE $heading $break .Content) $break -}}
+{{- $topics := slice -}}
+{{- range $i, $match := findRESubmatch $heading .Content -}}
+  {{- $name := index $match 1 | htmlUnescape | strings.TrimSpace -}}
+  {{- $questions := index $parts (add $i 1) | safeHTML -}}
+  {{- $topics = $topics | append (dict "name" $name "id" (anchorize $name) "questions" $questions) -}}
+{{- end -}}
+{{- return dict "intro" (index $parts 0 | safeHTML) "topics" $topics -}}

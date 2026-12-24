@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{/* первый абзац — письмо читателя, всё после него — ответ.
+     Абзацы внутри них в markdown разделены одним переводом строки: $split делает из строк отдельные <p> */}}
+{{ $question := "" }}
+{{ $answer := .Content }}
+{{ range findRE `(?s)^\s*<p>.*?</p>` .Content 1 }}
+  {{ $question = . }}
+  {{ $answer = strings.TrimPrefix . $answer }}
+{{ end }}
+{{ range findRE `<p>[^<]*\n[^<]*</p>` .Content }}
+  {{ $split := replaceRE `\s*\n\s*` "</p>\n<p>" . }}
+  {{ $question = replace $question . $split }}
+  {{ $answer = replace $answer . $split }}
+{{ end }}
+
+{{/* тема — та, под которой ссылка на эту страницу стоит в списке */}}
+{{ $topic := false }}
+{{ with .CurrentSection }}
+  {{ range (partialCached "faq-topics.html" . .RelPermalink).topics }}
+    {{ if in .questions (printf `href="%s"` $.RelPermalink) }}{{ $topic = . }}{{ end }}
+  {{ end }}
+{{ end }}
+
+<article class="answer">
+  <header class="answer__head">
+    {{ with .CurrentSection }}
+      <p class="eyebrow">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ with $topic }}<span aria-hidden="true">·</span> <a href="{{ $.CurrentSection.RelPermalink }}#{{ .id }}">{{ .name }}</a>{{ end }}
+      </p>
+    {{ end }}
+    {{ if not .Params.notitle }}<h1 class="answer__title">{{ .Title }}</h1>{{ end }}
+  </header>
+
+  {{ with $question }}
+    <section class="letter">
+      {{ if $.Params.notitle }}<h1 class="eyebrow">Вопрос</h1>{{ else }}<h2 class="eyebrow">Вопрос</h2>{{ end }}
+      <blockquote>{{ . | safeHTML }}</blockquote>
+    </section>
+  {{ end }}
+
+  <div class="content-block">
+    {{ $answer | safeHTML }}
+  </div>
+
+  <nav class="article-nav" aria-label="Другие вопросы">
+    {{/* по возрастанию weight: NextInSection — предыдущий в списке, PrevInSection — следующий.
+         Заголовок-вопрос бывает в несколько предложений, здесь — только его начало */}}
+    {{ with .NextInSection }}
+      <a class="article-nav__link article-nav__link--prev" rel="prev" href="{{ .RelPermalink }}">
+        <span class="article-nav__label">← Предыдущий</span>
+        <span class="article-nav__title">{{ .Title | truncate 110 "…" }}</span>
+      </a>
+    {{ end }}
+    {{ with .PrevInSection }}
+      <a class="article-nav__link article-nav__link--next" rel="next" href="{{ .RelPermalink }}">
+        <span class="article-nav__label">Следующий →</span>
+        <span class="article-nav__title">{{ .Title | truncate 110 "…" }}</span>
+      </a>
+    {{ end }}
+    {{ with .CurrentSection }}<a class="article-nav__all" href="{{ .RelPermalink }}">Все вопросы</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

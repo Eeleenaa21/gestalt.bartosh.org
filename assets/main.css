@@ -1747,6 +1747,190 @@ h4 {
   }
 }
 
+/* ==========================================================================
+   Questions and answers (previous / next links are shared with Articles)
+   ========================================================================== */
+
+/* ---------- List: manual markdown grouped by topic ---------- */
+
+.faq {
+  padding-block: clamp(3rem, 7vw, 6rem) var(--space-section);
+}
+
+.faq__head,
+.faq-topic {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.faq__head {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.faq__head h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 1.08;
+}
+
+.faq__intro > p {
+  margin: 0;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+.faq-toc ul {
+  columns: 2;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-toc li {
+  break-inside: avoid;
+}
+
+.faq-toc a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.faq-topic {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+  scroll-margin-top: 1rem;
+}
+
+.faq-topic + .faq-topic {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.faq-topic h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.12;
+}
+
+.faq-topic__questions p {
+  margin: 0;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.faq-topic__questions p:first-child {
+  padding-top: 0.35rem;
+}
+
+.faq-topic__questions p:last-child {
+  border-bottom: 0;
+}
+
+/* курсив оставлен для писем на странице ответа */
+.faq-topic__questions em {
+  font-style: normal;
+}
+
+.faq-topic__questions a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.faq-topic__questions a:hover {
+  color: var(--sage);
+}
+
+/* ---------- Question and answer ---------- */
+
+.answer {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-section);
+}
+
+.answer__head .eyebrow {
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin: 0;
+}
+
+.answer__head .eyebrow a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.answer__title {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+}
+
+.letter {
+  margin-block: clamp(1.5rem, 3vw, 2.25rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-block: 1px solid var(--rule);
+}
+
+.letter .eyebrow {
+  margin: 0 0 1rem;
+}
+
+.letter .eyebrow::before {
+  content: none;
+}
+
+.letter blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.65rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.letter blockquote p {
+  margin: 0;
+}
+
+.letter blockquote p + p {
+  margin-top: 0.75rem;
+}
+
+.answer .content-block {
+  line-height: 1.75;
+}
+
+.answer .article-nav__title {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 56rem) {
+  .faq__head,
+  .faq-topic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq__head h1 {
+    margin-bottom: 1.75rem;
+  }
+
+  .faq-topic h2 {
+    margin-bottom: 0.75rem;
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
