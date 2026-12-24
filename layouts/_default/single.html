@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{ if and .File (eq .File.Path "obo-mne.md") }}
+  {{ partial "about.html" . }}
+{{ else }}
   <article class="container single-page">
     <header class="page-heading">
       {{ if not .Params.notitle }}<h2>{{ .Title }}</h2>{{ end }}
@@ -8,4 +11,5 @@
       {{ .Content }}
     </div>
   </article>
+{{ end }}
 {{ end }}

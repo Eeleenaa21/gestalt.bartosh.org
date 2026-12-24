@@ -942,6 +942,98 @@ h4 {
 }
 
 /* ==========================================================================
+   About (hero grid, portrait and address are shared with Home)
+   ========================================================================== */
+
+.about {
+  padding-bottom: var(--space-section);
+}
+
+.about .home-hero {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.about__intro h1 {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.about__intro p {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.3;
+  text-wrap: pretty;
+  white-space: pre-line; /* строки из markdown — отдельными строками, как на главной */
+}
+
+.about__intro p strong {
+  font-weight: inherit;
+}
+
+.about__intro p + p {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-style: italic;
+}
+
+.about__address p {
+  margin: 0;
+}
+
+.about__address strong {
+  display: block;
+  font-weight: 400;
+}
+
+/* первая строка — подпись, как .address__label */
+.about__address strong:first-child:not(:only-child) {
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.about-chapter h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.12;
+}
+
+.about-chapter__text {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.about-chapter__text p {
+  margin: 0 0 1.25em;
+  white-space: pre-line;
+}
+
+.about-chapter__text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 56rem) {
+  .about-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
    Inner pages (interim styling until stage 5)
    ========================================================================== */
 

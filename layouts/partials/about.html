@@ -1,0 +1,37 @@
+{{- /*
+  Страница «Обо мне». Markdown не меняется: из вступления (всё до первого h2)
+  фото и цитата с адресом переносятся в колонку с портретом, каждый h2 начинает главу.
+  Сетка, портрет и адрес — те же классы, что в hero главной.
+*/ -}}
+{{ $parts := split .Content "<h2" }}
+{{ $intro := index $parts 0 }}
+{{ $photoRe := `<p>\s*<img[^>]*>\s*</p>` }}
+{{ $addressRe := `(?s)<blockquote>.*?</blockquote>` }}
+{{ $photo := index (findRE $photoRe $intro 1) 0 }}
+{{ $address := index (findRE $addressRe $intro 1) 0 }}
+{{ with $photo }}{{ $intro = replace $intro . "" 1 }}{{ end }}
+{{ with $address }}{{ $intro = replace $intro . "" 1 }}{{ end }}
+
+<article class="about">
+  <div class="home-hero">
+    <div class="wrap home-hero__grid">
+      <div class="home-hero__intro about__intro">{{ $intro | safeHTML }}</div>
+      {{ if or $photo $address }}
+        <figure class="home-hero__portrait">
+          {{ with $photo }}{{ replaceRE `</?p>` "" . | safeHTML }}{{ end }}
+          {{ with $address }}<figcaption class="address about__address">{{ replaceRE `</?blockquote>` "" . | safeHTML }}</figcaption>{{ end }}
+        </figure>
+      {{ end }}
+    </div>
+  </div>
+
+  {{ range after 1 $parts }}
+    {{ $chapter := split (print "<h2" .) "</h2>" }}
+    <section class="wrap">
+      <div class="about-chapter">
+        {{ print (index $chapter 0) "</h2>" | safeHTML }}
+        <div class="about-chapter__text">{{ delimit (after 1 $chapter) "</h2>" | safeHTML }}</div>
+      </div>
+    </section>
+  {{ end }}
+</article>
