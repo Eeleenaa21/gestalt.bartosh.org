@@ -1,6 +1,8 @@
 {{- /* 404.html отдаётся по любому ненайденному адресу: своего URL у неё нет, индексировать её не нужно. */ -}}
 {{- $is404 := eq .Kind "404" -}}
 {{- $title := .Site.Title -}}
+{{- $image := "images/og-image.jpg" | absURL -}}
+{{- $imageAlt := printf "%s — %s" .Site.Params.title .Site.Params.description -}}
 {{- if not .IsHome -}}
   {{- $title = printf "%s | %s" (cond $is404 "Страница не найдена" .Title) .Site.Title -}}
 {{- end -}}
@@ -16,12 +18,18 @@
 {{- end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
 <meta property="og:type" content="website">
 {{ if not $is404 }}<meta property="og:url" content="{{ .Permalink }}">{{ end }}
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">
 {{ partial "seo-json-ld.html" . }}
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
