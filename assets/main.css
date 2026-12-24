@@ -434,6 +434,8 @@ h4 {
   .wordmark__role {
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
+    /* в две строки — с переносом после запятой, а не по дефису */
+    text-wrap: balance;
   }
 }
 
