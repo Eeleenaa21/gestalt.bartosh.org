@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: {{ "sitemap.xml" | absURL }}
 
 # AI crawlers
 User-agent: GPTBot

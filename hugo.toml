@@ -2,7 +2,7 @@ baseURL = "https://test.bartosh.org/"
 title = "Елена Бартош | Гештальт-терапевт"
 summarylength = 15
 enableEmoji = true
-enableRobotsTXT = false
+enableRobotsTXT = true
 disableKinds = ["RSS", "taxonomy", "term"]
 
 [params]
