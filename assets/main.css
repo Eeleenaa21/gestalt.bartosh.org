@@ -308,11 +308,9 @@ h4 {
   letter-spacing: 0.14em;
 }
 
-.site-nav {
-  border-top: 1px solid var(--rule);
-}
-
+/* линия — на списке, а не на .site-nav.wrap: так она идёт по краям текста, без полей */
 .site-nav ul {
+  border-top: 1px solid var(--rule);
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 2.25rem;
