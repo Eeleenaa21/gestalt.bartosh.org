@@ -149,6 +149,7 @@
   /* layout */
   --wrap: 72rem;
   --measure: 38rem;
+  --measure-serif: 46rem;  /* колонка чтения для Cormorant */
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --space-section: clamp(4rem, 9vw, 7.5rem);
 }
@@ -225,6 +226,11 @@ h4 {
   letter-spacing: -0.005em;
   color: var(--ink);
   text-wrap: balance;
+}
+
+/* браузер задаёт маркерам свои цифры, без этого номера пунктов — «старинные» */
+::marker {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 ::selection {
@@ -1245,7 +1251,7 @@ h4 {
 /* ---------- Miniatures ---------- */
 
 .miniatures {
-  max-width: 46rem;
+  max-width: var(--measure-serif);
   margin-inline: auto;
 }
 
@@ -1307,8 +1313,11 @@ h4 {
 }
 
 .diary__excerpt {
-  max-width: var(--measure);
-  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.35;
+  font-variant-numeric: lining-nums;
   text-wrap: pretty;
 }
 
@@ -1319,6 +1328,7 @@ h4 {
 .diary__more,
 .diary-nav__label,
 .diary-nav__all {
+  font-family: var(--sans);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1335,7 +1345,7 @@ h4 {
 /* ---------- Diary entry ---------- */
 
 .diary-entry {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
+  max-width: calc(var(--measure-serif) + 2 * var(--gutter));
   margin-inline: auto;
   padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-section);
 }
@@ -1412,7 +1422,7 @@ h4 {
 /* ---------- Article ---------- */
 
 .article {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
+  max-width: calc(var(--measure-serif) + 2 * var(--gutter));
   margin-inline: auto;
   padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-section);
 }
@@ -1438,22 +1448,23 @@ h4 {
   overflow-wrap: break-word;
 }
 
-.article .content-block {
-  line-height: 1.75;
+/* длинные тексты всех разделов: кегль как в главах «Обо мне» */
+.article .content-block,
+.answer .content-block,
+.diary-entry .content-block {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.4;
+  font-variant-numeric: lining-nums;
 }
 
-.content-block--lead > p:first-child {
-  font-size: 1.2em;
-  line-height: 1.6;
-}
-
-/* буквица на две строки: высота блока меньше 2 × 1.6em, чтобы третья строка не сдвигалась */
+/* буквица на две строки: высота блока меньше 2 × 1.4em, чтобы третья строка не сдвигалась */
 .content-block--lead > p:first-child::first-letter {
   float: left;
-  padding: 0.07em 0.09em 0 0;
-  font-family: var(--serif);
-  font-size: 3.5em;
-  line-height: 0.8;
+  padding: 0.06em 0.09em 0 0;
+  font-size: 3.1em;
+  line-height: 0.75;
   color: var(--sage);
 }
 
@@ -1487,7 +1498,7 @@ h4 {
 
 .article-nav__label,
 .article-nav__all,
-.article-index p > a:last-child {
+.article-index :is(p, li) > a:last-child {
   font-family: var(--sans);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1517,7 +1528,7 @@ h4 {
 }
 
 .article-nav__all:hover,
-.article-index p > a:last-child:hover {
+.article-index :is(p, li) > a:last-child:hover {
   color: var(--ink);
 }
 
@@ -1540,11 +1551,16 @@ h4 {
   line-height: 1.08;
 }
 
-.article-index > p {
-  padding-bottom: 1.75rem;
-  color: var(--ink-soft);
+/* анонсы — как .about-chapter__text p; анонс, начинающийся с «1.», markdown превращает в список */
+.article-index > :is(p, ol) {
+  padding: 0 0 1.75rem;
+  list-style-position: inside;
   text-wrap: pretty;
-  hyphens: auto;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.35;
+  font-variant-numeric: lining-nums;
 }
 
 .article-index > h2 {
@@ -1555,7 +1571,7 @@ h4 {
   line-height: 1.12;
 }
 
-.article-index > h2 + p {
+.article-index > h2 + :is(p, ol) {
   padding-top: 1.6rem;
   border-top: 1px solid var(--rule);
 }
@@ -1569,7 +1585,7 @@ h4 {
   color: var(--sage);
 }
 
-.article-index p > a:last-child {
+.article-index :is(p, li) > a:last-child {
   white-space: nowrap;
 }
 
@@ -1597,7 +1613,7 @@ h4 {
     padding: 1.5rem 0 0.75rem;
   }
 
-  .article-index > h2 + p {
+  .article-index > h2 + :is(p, ol) {
     padding-top: 0;
     border-top: 0;
   }
@@ -1640,6 +1656,8 @@ h4 {
 
 .content-block .case-year {
   margin-top: 2em;
+  font-family: var(--sans);
+  font-weight: 400;
   font-size: 0.95rem;
   font-variant-numeric: lining-nums;
   color: var(--ink-soft);
@@ -1656,26 +1674,19 @@ h4 {
 
 .case-figure figcaption {
   margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-weight: 400;
   font-size: 0.95rem;
   color: var(--ink-soft);
 }
 
 /* ---------- List ---------- */
 
-.cases .literary-head__text {
-  font-family: var(--sans);
-  font-size: inherit;
-  font-weight: 400;
-  line-height: 1.7;
-  color: var(--ink-soft);
-}
-
 /* абзац о согласии клиентов */
 .cases .literary-head__text p:last-child:has(> em:only-child) {
   margin-top: 1.75rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
-  color: var(--ink);
 }
 
 .cases__index {
@@ -1784,9 +1795,12 @@ h4 {
 
 .faq__intro > p {
   margin: 0;
-  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.35;
+  font-variant-numeric: lining-nums;
   text-wrap: pretty;
-  hyphens: auto;
 }
 
 .faq-toc ul {
@@ -1831,9 +1845,10 @@ h4 {
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--serif);
-  font-size: 1.3rem;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
   font-weight: 500;
   line-height: 1.35;
+  font-variant-numeric: lining-nums;
   text-wrap: pretty;
 }
 
@@ -1862,7 +1877,7 @@ h4 {
 /* ---------- Question and answer ---------- */
 
 .answer {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
+  max-width: calc(var(--measure-serif) + 2 * var(--gutter));
   margin-inline: auto;
   padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--space-section);
 }
@@ -1900,10 +1915,11 @@ h4 {
 .letter blockquote {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.4rem, 2.3vw, 1.65rem);
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.4;
+  font-variant-numeric: lining-nums;
   text-wrap: pretty;
 }
 
@@ -1913,10 +1929,6 @@ h4 {
 
 .letter blockquote p + p {
   margin-top: 0.75rem;
-}
-
-.answer .content-block {
-  line-height: 1.75;
 }
 
 .answer .article-nav__title {
