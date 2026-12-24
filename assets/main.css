@@ -857,6 +857,11 @@ h4 {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* на --sage-wash зелёному тексту не хватает контраста (4.43:1); правило стоит до :hover, чтобы его не перебить */
+.home-contact .messenger-btn {
+  color: var(--ink-soft);
+}
+
 .messenger-btn:hover {
   background: var(--sage);
   color: var(--paper);
