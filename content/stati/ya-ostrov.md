@@ -45,4 +45,6 @@ weight: 3
 
 2018
 
+![](/images/ya-ostrov-illustration.jpg)
+
 Иллюстрация Марины Бартош
