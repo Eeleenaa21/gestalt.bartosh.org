@@ -3,7 +3,7 @@ title: Я — остров
 url: /stati/ya-ostrov/
 type: post
 draft: false
-weight: 3
+weight: 4
 ---
 
 Когда-то  я была материком. Огромным, целым, нераздельным материком.
