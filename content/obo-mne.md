@@ -1,4 +1,5 @@
 ---
+title: Обо мне
 draft: false
 url: /obo-mne/
 menu:
