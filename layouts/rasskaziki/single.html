@@ -10,7 +10,7 @@
 {{ $parts := split $html $mark }}
 
 <article class="literary">
-  {{ partial "literary-head.html" (dict "title" .Title "description" .Params.description "content" (index $parts 0)) }}
+  {{ partial "literary-head.html" (dict "title" .Title "description" .Description "content" (index $parts 0)) }}
 
   <div class="wrap">
     <div class="miniatures">
