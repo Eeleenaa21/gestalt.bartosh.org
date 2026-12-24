@@ -58,6 +58,13 @@ collections:
               - { label: "Название", name: "name", widget: "string" }
               - { label: "Условия", name: "details", widget: "string" }
               - { label: "Цена", name: "price", widget: "string" }
+          - label: "Образование и опыт (под формами работы)"
+            name: "credentials"
+            widget: "list"
+            required: false
+            hint: "Каждый пункт — короткий факт. На компьютере пункты идут в строку через точку, на телефоне — друг под другом. Если список пустой, блока на сайте не будет"
+            field: { label: "Факт", name: "fact", widget: "string" }
+          - { label: "Образование и опыт — текст ссылки на «Обо мне»", name: "credentials_link", widget: "string", required: false, hint: "Если поле пустое, ссылки не будет" }
           - { label: "Запись — вступление", name: "contact_intro", widget: "string" }
           - { label: "Телефон", name: "phone", widget: "string" }
           - { label: "Телефон — примечание", name: "phone_note", widget: "string", required: false, hint: "Показывается, только если поля ссылок WhatsApp и Telegram оба пустые" }

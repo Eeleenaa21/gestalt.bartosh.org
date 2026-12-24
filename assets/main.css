@@ -682,6 +682,27 @@ h4 {
   color: var(--ink);
 }
 
+.credentials {
+  grid-column: 2;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.credentials__list {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.credentials__list li {
+  display: inline;
+}
+
+.credentials__list li:not(:last-child)::after {
+  content: " ·";
+  color: var(--sage);
+}
+
 /* ---------- Reading / contents ---------- */
 
 .home-reading {
@@ -890,6 +911,10 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .credentials {
+    grid-column: 1;
+  }
+
   .home-reading__text {
     position: static;
     max-width: var(--measure);
@@ -940,6 +965,18 @@ h4 {
   .service + .service {
     padding-top: 2.25rem;
     border-top: 1px solid var(--rule);
+  }
+
+  .credentials__list li {
+    display: block;
+  }
+
+  .credentials__list li + li {
+    margin-top: 0.4rem;
+  }
+
+  .credentials__list li:not(:last-child)::after {
+    content: none;
   }
 }
 

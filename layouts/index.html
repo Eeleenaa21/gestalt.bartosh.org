@@ -49,6 +49,15 @@
         </li>
       {{ end }}
     </ol>
+    {{ with $p.credentials }}
+    <div class="credentials">
+      <ul class="credentials__list">
+        {{ range . }}<li>{{ . }}</li>
+        {{ end }}
+      </ul>
+      {{ with $p.credentials_link }}<a class="credentials__link" href="/obo-mne/">{{ . }} <span aria-hidden="true">→</span></a>{{ end }}
+    </div>
+    {{ end }}
   </div>
 </section>
 
