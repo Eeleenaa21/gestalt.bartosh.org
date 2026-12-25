@@ -1329,7 +1329,9 @@ h4 {
   margin: 0 0 0.5rem;
 }
 
+/* «читать дальше» — одинаково в дневнике и в ручных списках */
 .diary__more,
+.article-index :is(p, li) > a:last-child,
 .diary-nav__label,
 .diary-nav__all {
   font-family: var(--sans);
@@ -1342,6 +1344,7 @@ h4 {
 }
 
 .diary__more:hover,
+.article-index :is(p, li) > a:last-child:hover,
 .diary-nav__all:hover {
   color: var(--ink);
 }
@@ -1501,8 +1504,7 @@ h4 {
 }
 
 .article-nav__label,
-.article-nav__all,
-.article-index :is(p, li) > a:last-child {
+.article-nav__all {
   font-family: var(--sans);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1531,8 +1533,7 @@ h4 {
   text-decoration: none;
 }
 
-.article-nav__all:hover,
-.article-index :is(p, li) > a:last-child:hover {
+.article-nav__all:hover {
   color: var(--ink);
 }
 
@@ -1591,8 +1592,11 @@ h4 {
   color: var(--sage);
 }
 
+/* «читать дальше» стоит в конце анонса: на отдельную строку, отступ как у .diary__more */
 .article-index :is(p, li) > a:last-child {
-  white-space: nowrap;
+  display: block;
+  width: fit-content;
+  margin-top: clamp(1.2rem, 2vw, 1.5rem);
 }
 
 @media (max-width: 56rem) {
