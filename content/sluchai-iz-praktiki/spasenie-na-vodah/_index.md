@@ -26,8 +26,8 @@ weight: 6
 обратной связи от них не дождёшься, дети не склонны описывать своё состояние, и тем более анализировать его. Дети внимательны к искренности и спонтанности терапевта, они ценят подвижность и
 смелость. Спрятаться за бородой, трубкой и умным видом невозможно. Нужно быть внимательным, гибким, вовлечённым и честным. Впрочем, как и со взрослыми.
 
-1.   [Акула и лифт](/sluchai-iz-praktiki/spasenie-na-vodah/akula-i-lift/)
-2.   [Ловкий и быстрый](/sluchai-iz-praktiki/spasenie-na-vodah/lovkiy-i-bystryy/)
+1. [Акула и лифт](/sluchai-iz-praktiki/spasenie-na-vodah/akula-i-lift/)
+2. [Ловкий и быстрый](/sluchai-iz-praktiki/spasenie-na-vodah/lovkiy-i-bystryy/)
 3. [Чёртово колесо и полёты](/sluchai-iz-praktiki/spasenie-na-vodah/chertovo-koleso-i-polety/)
 
 2012
