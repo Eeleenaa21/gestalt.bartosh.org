@@ -1576,6 +1576,12 @@ h4 {
   border-top: 1px solid var(--rule);
 }
 
+/* начало списка, как у .diary и .faq-topic; линия из двух ячеек */
+.article-index > h2:first-child,
+.article-index > h2:first-child + :is(p, ol) {
+  border-top-color: var(--ink);
+}
+
 .article-index > h2 a {
   color: var(--ink);
   text-decoration: none;
