@@ -1,15 +1,1 @@
-{{ define "main" }}
-{{- /*
-  Список ведётся вручную в _index.md: вступление, затем «## [Заголовок](url)» + анонс.
-  Всё до первого h2 — вступление на сетке hero, остальное — оглавление (стили общие со статьями).
-*/ -}}
-{{ $parts := split .Content "<h2" }}
-<div class="cases">
-  {{ partial "literary-head.html" (dict "title" .Title "description" .Description "content" (index $parts 0)) }}
-  {{ with after 1 $parts }}
-    <div class="wrap article-index cases__index">
-      {{ print "<h2" (delimit . "<h2") | safeHTML }}
-    </div>
-  {{ end }}
-</div>
-{{ end }}
+{{ define "main" }}<div class="cases">{{ partial "article-index.html" . }}</div>{{ end }}

@@ -1,5 +1,12 @@
-{{/* Список ведётся вручную в _index.md: «## [Заголовок](url)» + абзац. Сетку задаёт CSS. */}}
-<div class="wrap article-index">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-</div>
+{{- /*
+  Список раздела (статьи, случаи) ведётся вручную в _index.md: фото и вступление, если они есть,
+  затем «## [Заголовок](url)» + анонс. Всё до первого h2 — начало страницы на сетке hero,
+  остальное — оглавление, его сетку задаёт CSS.
+*/ -}}
+{{ $parts := split .Content "<h2" }}
+{{ partial "literary-head.html" (dict "title" .Title "description" .Description "content" (index $parts 0)) }}
+{{ with after 1 $parts }}
+  <div class="wrap article-index">
+    {{ print "<h2" (delimit . "<h2") | safeHTML }}
+  </div>
+{{ end }}

@@ -1537,18 +1537,12 @@ h4 {
 .article-index {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  padding-block: clamp(3rem, 7vw, 6rem) var(--space-section);
+  padding-bottom: var(--space-section);
 }
 
 .article-index > * {
   grid-column: 2;
   margin: 0;
-}
-
-.article-index > h1 {
-  grid-column: 1;
-  font-size: clamp(2.6rem, 5vw, 3.6rem);
-  line-height: 1.08;
 }
 
 /* анонсы — как .about-chapter__text p; анонс, начинающийся с «1.», markdown превращает в список */
@@ -1589,24 +1583,14 @@ h4 {
   white-space: nowrap;
 }
 
-.article-index img {
-  width: 11rem;
-  filter: saturate(0.88);
-}
-
 @media (max-width: 56rem) {
   .article-index {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .article-index > *,
-  .article-index > h1,
   .article-index > h2 {
     grid-column: 1;
-  }
-
-  .article-index > h1 {
-    margin-bottom: 1.75rem;
   }
 
   .article-index > h2 {
@@ -1687,10 +1671,6 @@ h4 {
   margin-top: 1.75rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
-}
-
-.cases__index {
-  padding-top: 0;
 }
 
 /* ---------- Series ---------- */

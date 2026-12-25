@@ -1,6 +1,7 @@
 {{- /*
-  Начало литературной страницы на сетке hero главной: заголовок и вступление слева, портрет справа.
-  Параметры: title, description (необязательно), content — HTML вступления.
+  Начало страницы раздела на сетке hero главной: заголовок и вступление слева, портрет справа.
+  Параметры: title, description (необязательно), content — HTML вступления
+  (может состоять из одного фото: тогда блок текста не выводится).
   Фото вставлено в markdown отдельным абзацем; здесь оно только переносится в колонку портрета.
 */ -}}
 {{ $text := .content }}
@@ -23,7 +24,7 @@
       <h1>{{ .title }}</h1>
       {{ with .description }}<p class="literary-head__description">{{ . }}</p>{{ end }}
     </div>
-    <div class="home-hero__lead literary-head__text">{{ $text | safeHTML }}</div>
+    {{ with trim $text "\n " }}<div class="home-hero__lead literary-head__text">{{ . | safeHTML }}</div>{{ end }}
     {{ with $photo }}<figure class="home-hero__portrait">{{ replaceRE `</?p>` "" . | safeHTML }}</figure>{{ end }}
   </div>
 </header>
