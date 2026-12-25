@@ -1124,7 +1124,13 @@ h4 {
 
 .content-block {
   text-wrap: pretty;
-  hyphens: auto;
+}
+
+/* переносы только в узкой колонке: без них справа остаются большие пустоты */
+@media (max-width: 40rem) {
+  .content-block {
+    hyphens: auto;
+  }
 }
 
 .content-block::after {
