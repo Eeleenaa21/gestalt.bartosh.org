@@ -1654,15 +1654,6 @@ h4 {
   margin-top: 2.75em;
 }
 
-.content-block .case-year {
-  margin-top: 2em;
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 0.95rem;
-  font-variant-numeric: lining-nums;
-  color: var(--ink-soft);
-}
-
 .case .case-figure {
   max-width: 26rem;
   margin: clamp(2rem, 4vw, 3rem) auto 0;

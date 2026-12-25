@@ -1,6 +1,6 @@
 {{- /*
   Текст случая. Markdown не меняется, абзацам только добавляются классы для CSS:
-  реплика (начинается с тире), номер зарисовки («1. …») и год в конце.
+  реплика (начинается с тире) и номер зарисовки («1. …»).
   Абзац сразу после иллюстрации — подпись к ней; если его нет, подпись берётся из alt.
   Параметры: content, replicas (false в цикле: там весь текст — монолог).
 */ -}}
@@ -9,7 +9,6 @@
   {{ $html = replaceRE `<p>([-–—]\s)` `<p class="case-replica">$1` $html }}
 {{ end }}
 {{ $html = replaceRE `<p>(\d+\.\s)` `<p class="case-part">$1` $html }}
-{{ $html = replaceRE `<p>(\d{4}(\s+г\.?)?)\s*</p>` `<p class="case-year">$1</p>` $html }}
 {{ $html = replaceRE `(?s)<p>\s*(<img[^>]*>)\s*</p>\s*<p>([^<]*)</p>` `<figure class="case-figure">$1<figcaption>$2</figcaption></figure>` $html }}
 {{ $html = replaceRE `<p>\s*(<img[^>]*alt="([^"]+)"[^>]*>)\s*</p>` `<figure class="case-figure">$1<figcaption>$2</figcaption></figure>` $html }}
 {{ range findRE `<img[^>]*>` $html }}
