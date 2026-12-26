@@ -1,7 +1,7 @@
 {{/* lead — только если первый абзац настоящий текст, а не повтор заголовка или номер главки */}}
 {{ $lead := false }}
 {{ range findRE `(?s)^\s*<p>.*?</p>` .Content 1 }}
-  {{ $lead = gt (. | plainify | countrunes) 60 }}
+  {{ $lead = gt (. | plainify | countrunes) 50 }}
 {{ end }}
 <article class="article">
   <header class="article__head">

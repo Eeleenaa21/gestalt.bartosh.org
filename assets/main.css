@@ -341,6 +341,13 @@ main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
   list-style: none;
 }
 
+/* до 56rem, где включается мобильное меню, пункты должны помещаться в одну строку */
+@media (max-width: 64rem) {
+  .site-nav ul {
+    column-gap: 1rem;
+  }
+}
+
 .site-nav a {
   color: var(--ink-soft);
   text-decoration: none;
@@ -1317,6 +1324,10 @@ main .home-hero__title {
   border-bottom: 1px solid var(--rule);
 }
 
+.diary__item:last-child {
+  border-bottom: 0;
+}
+
 .diary__period {
   margin: 0;
   font-size: clamp(2.3rem, 4.4vw, 3.4rem);
@@ -1433,7 +1444,7 @@ main .home-hero__title {
   text-align: center;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 56rem) {
   .diary__item {
     grid-template-columns: minmax(0, 1fr);
   }
