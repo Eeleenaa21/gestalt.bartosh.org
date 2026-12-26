@@ -232,16 +232,15 @@ h4 {
   text-wrap: balance;
 }
 
-/* текст — по обоим краям, с переносами: без них между словами остаются большие пустоты;
-   короткие строки (заголовки, навигация, адрес) — по левому краю и без переносов */
+/* текст — по обоим краям, короткие строки (заголовки, навигация, адрес) — по левому.
+   Переносов по слогам нет, поэтому на телефоне весь текст по левому краю:
+   в узкой колонке между словами оставались бы большие пустоты */
 main {
   text-align: justify;
-  hyphens: auto;
 }
 
 main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
   text-align: left;
-  hyphens: manual;
 }
 
 /* браузер задаёт маркерам свои цифры, без этого номера пунктов — «старинные» */
@@ -525,7 +524,13 @@ main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
 /* h1 главной — это вступление, а не заголовок */
 main .home-hero__title {
   text-align: justify;
-  hyphens: auto;
+}
+
+@media (max-width: 40rem) {
+  main,
+  main .home-hero__title {
+    text-align: left;
+  }
 }
 
 .home-hero__title strong {
