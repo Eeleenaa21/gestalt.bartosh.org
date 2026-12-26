@@ -106,7 +106,7 @@ menu:
 
 *[Всё время тревожусь о возможных и невозможных событиях, пытаюсь проконтролировать всё в моей жизни...](/voprosy-i-otvety/trevozhnost-1/)*
 
-*[как перестать быть тревожным?](/voprosy-i-otvety/trevozhnost-2/)*
+*[Как перестать быть тревожным?](/voprosy-i-otvety/trevozhnost-2/)*
 
 <p style="text-align: center;"><b>Разное</b></p>
 

@@ -1,5 +1,5 @@
 ---
-title: "как перестать быть тревожным?"
+title: "Как перестать быть тревожным?"
 url: "/voprosy-i-otvety/trevozhnost-2/"
 notitle: yes
 weight: 42
