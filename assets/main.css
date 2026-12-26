@@ -329,6 +329,13 @@ h4 {
   list-style: none;
 }
 
+/* до 56rem, где включается мобильное меню, пункты должны помещаться в одну строку */
+@media (max-width: 64rem) {
+  .site-nav ul {
+    column-gap: 1rem;
+  }
+}
+
 .site-nav a {
   color: var(--ink-soft);
   text-decoration: none;
