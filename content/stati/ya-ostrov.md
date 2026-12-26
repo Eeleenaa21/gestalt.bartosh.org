@@ -47,4 +47,4 @@ weight: 4
 
 ![](/images/ya-ostrov-illustration.jpg)
 
-Иллюстрация Марины Бартош
+*Иллюстрация Марины Бартош*

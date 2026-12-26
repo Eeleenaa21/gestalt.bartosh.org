@@ -1501,6 +1501,8 @@ main .home-hero__title {
   float: left;
   padding: 0.06em 0.09em 0 0;
   font-size: 3.1em;
+  font-style: normal;
+  font-weight: 500;
   line-height: 0.75;
   color: var(--sage);
 }
