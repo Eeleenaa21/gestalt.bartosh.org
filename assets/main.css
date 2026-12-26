@@ -1985,8 +1985,36 @@ main .home-hero__title {
   margin: 0 0 0.25rem;
 }
 
+/* в разметке контакты первые: на телефоне они сверху, на широком экране справа */
+.site-footer__contacts {
+  order: 1;
+  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  font-size: 1rem;
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+}
+
 .site-footer a {
-  color: var(--muted);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 56rem) {
+  .site-footer__inner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .site-footer__contacts {
+    order: 0;
+    gap: 0 1.75rem;
+  }
+
+  .site-footer__contacts a {
+    padding-block: 0.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

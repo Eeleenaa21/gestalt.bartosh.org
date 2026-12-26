@@ -1,5 +1,22 @@
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
+    {{- /* контакты из front matter главной; на самой главной их блок стоит прямо над подвалом */ -}}
+    {{- if not .IsHome }}{{ with site.Home.Params }}
+    <address class="site-footer__contacts">
+      {{- with .phone }}
+      <a href="tel:{{ replace . " " "" }}">{{ . }}</a>
+      {{- end }}
+      {{- with .email }}
+      <a href="mailto:{{ . }}">{{ . }}</a>
+      {{- end }}
+      {{- with .whatsapp }}
+      <a href="{{ . }}">WhatsApp</a>
+      {{- end }}
+      {{- with .telegram }}
+      <a href="{{ . }}">Telegram</a>
+      {{- end }}
+    </address>
+    {{- end }}{{ end }}
     <div class="site-footer__meta">
       <p>© 2026 Елена Бартош</p>
       <p>Психологическая помощь в Хельсинки и онлайн</p>
