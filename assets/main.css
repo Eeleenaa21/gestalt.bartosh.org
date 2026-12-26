@@ -136,7 +136,7 @@
   --sand-deep: #e7dfd1;
   --ink: #2b2a27;          /* graphite text */
   --ink-soft: #4d4b46;
-  --muted: #77736a;
+  --muted: #66625a;
   --sage: #5f6c59;         /* accent, text-safe */
   --sage-soft: #8f9c85;    /* decorative accent */
   --sage-wash: #e3e7dc;
@@ -282,10 +282,17 @@ main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
 .mobile-nav__label,
 .wordmark__role {
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* шапка мельче: при 0.8125rem меню на экранах 56–68rem не помещается в одну строку */
+.site-nav a,
+.mobile-nav__label,
+.wordmark__role {
+  font-size: 0.75rem;
 }
 
 /* ---------- Masthead ---------- */
@@ -1074,7 +1081,7 @@ main .home-hero__title {
 /* первая строка — подпись, как .address__label */
 .about__address strong:first-child:not(:only-child) {
   margin-bottom: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1369,7 +1376,7 @@ main .home-hero__title {
 .diary-nav__label,
 .diary-nav__all {
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1543,7 +1550,7 @@ main .home-hero__title {
 .article-nav__label,
 .article-nav__all {
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
