@@ -1,7 +1,6 @@
 ---
 title: Случаи из практики
 url: /sluchai-iz-praktiki/
-description: Терапевтические случаи с согласия клиентов
 draft: false
 weight: 0
 menu:
