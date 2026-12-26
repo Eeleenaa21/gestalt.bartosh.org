@@ -298,6 +298,7 @@ main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
 /* ---------- Masthead ---------- */
 
 .masthead {
+  position: relative; /* от неё отсчитывается панель мобильного меню */
   border-bottom: 1px solid var(--rule);
 }
 
@@ -376,7 +377,6 @@ main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
 
 .mobile-nav {
   display: none;
-  position: relative;
 }
 
 .mobile-nav summary {
@@ -421,13 +421,11 @@ main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
 .mobile-nav[open] .mobile-nav__icon::before { transform: translateY(6px) rotate(45deg); }
 .mobile-nav[open] .mobile-nav__icon::after { transform: translateY(-6px) rotate(-45deg); }
 
+/* во всю ширину экрана; 1px — чтобы не закрыть линию под шапкой */
 .mobile-nav nav {
   position: absolute;
-  right: calc(-1 * var(--gutter));
-  top: calc(100% + 1rem);
-  width: min(20rem, 100vw);
+  inset: calc(100% + 1px) 0 auto;
   background: var(--paper);
-  border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   z-index: 5;
 }
