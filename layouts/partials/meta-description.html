@@ -1,0 +1,18 @@
+{{- /*
+  Описание страницы для поисковиков и превью ссылок.
+  Своё description из front matter, иначе начало текста (до 160 знаков, до целого слова),
+  а если текста нет (404) — общее описание сайта.
+  Заголовки, подписи к картинкам и звёздочки (оценки книг, разделители «Рассказиков») в описание не попадают.
+*/ -}}
+{{- $text := .Description -}}
+{{- if and (not $text) (ne .Kind "404") -}}
+  {{- $text = .Content | replaceRE `(?s)<(h[1-6]|figcaption|script|style)\b.*?</(h[1-6]|figcaption|script|style)>` " " -}}
+  {{- $text = $text | replaceRE `<(/p|/li|/div|/blockquote|br|hr)\b[^>]*>` " " | plainify | htmlUnescape | replaceRE `\*{2,}` " " -}}
+  {{- $text = $text | replaceRE `[\s\x{00A0}]+` " " | strings.TrimSpace -}}
+  {{- if gt (strings.RuneCount $text) 160 -}}
+    {{- $text = substr $text 0 160 | replaceRE `\s+\S*$` "" | replaceRE `[\s,;:(«—–-]+$` "" -}}
+    {{- /* после законченной фразы многоточие не нужно */ -}}
+    {{- if not (findRE `[.!?…][)»”"]?$` $text) -}}{{- $text = printf "%s…" $text -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($text | default .Site.Params.description) -}}

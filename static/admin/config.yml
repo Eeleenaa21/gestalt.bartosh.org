@@ -92,6 +92,7 @@ collections:
                 fields:
                   - { label: "Название в меню", name: "name", widget: "string", default: "Обо мне" }
                   - { label: "Порядок в меню (weight)", name: "weight", widget: "number", default: 2, value_type: "int" }
+          - { label: "Описание (SEO)", name: "description", widget: "string", required: false }
           - { label: "Содержимое", name: "body", widget: "markdown" }
 
       - file: "content/rasskaziki.md"
