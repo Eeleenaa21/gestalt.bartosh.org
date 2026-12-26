@@ -1429,7 +1429,7 @@ h4 {
   text-align: center;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 56rem) {
   .diary__item {
     grid-template-columns: minmax(0, 1fr);
   }
