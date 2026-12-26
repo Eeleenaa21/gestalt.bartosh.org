@@ -232,6 +232,18 @@ h4 {
   text-wrap: balance;
 }
 
+/* текст — по обоим краям, с переносами: без них между словами остаются большие пустоты;
+   короткие строки (заголовки, навигация, адрес) — по левому краю и без переносов */
+main {
+  text-align: justify;
+  hyphens: auto;
+}
+
+main :is(h1, h2, h3, h4, nav, .eyebrow, .address, .case-series) {
+  text-align: left;
+  hyphens: manual;
+}
+
 /* браузер задаёт маркерам свои цифры, без этого номера пунктов — «старинные» */
 ::marker {
   font-variant-numeric: lining-nums tabular-nums;
@@ -501,6 +513,12 @@ h4 {
   line-height: 1.3;
   color: var(--ink);
   text-wrap: pretty;
+}
+
+/* h1 главной — это вступление, а не заголовок */
+main .home-hero__title {
+  text-align: justify;
+  hyphens: auto;
 }
 
 .home-hero__title strong {
@@ -1124,13 +1142,6 @@ h4 {
 
 .content-block {
   text-wrap: pretty;
-}
-
-/* переносы только в узкой колонке: без них справа остаются большие пустоты */
-@media (max-width: 40rem) {
-  .content-block {
-    hyphens: auto;
-  }
 }
 
 .content-block::after {
