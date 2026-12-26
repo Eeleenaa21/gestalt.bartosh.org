@@ -18,7 +18,7 @@
       <div class="home-hero__intro about__intro">{{ $intro | safeHTML }}</div>
       {{ if or $photo $address }}
         <figure class="home-hero__portrait">
-          {{ with $photo }}{{ replaceRE `</?p>` "" . | safeHTML }}{{ end }}
+          {{ with $photo }}{{ replaceRE `</?p>` "" . | partial "case-img.html" | safeHTML }}{{ end }}
           {{ with $address }}<figcaption class="address about__address">{{ replaceRE `</?blockquote>` "" . | safeHTML }}</figcaption>{{ end }}
         </figure>
       {{ end }}
