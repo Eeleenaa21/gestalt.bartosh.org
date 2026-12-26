@@ -1875,11 +1875,6 @@ main .home-hero__title {
   border-bottom: 0;
 }
 
-/* курсив оставлен для писем на странице ответа */
-.faq-topic__questions em {
-  font-style: normal;
-}
-
 .faq-topic__questions a {
   color: var(--ink);
   text-decoration: none;
@@ -1948,6 +1943,7 @@ main .home-hero__title {
 
 .answer .article-nav__title {
   font-size: 1.3rem;
+  font-style: italic;
   line-height: 1.25;
 }
 
