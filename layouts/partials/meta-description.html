@@ -2,14 +2,18 @@
   Описание страницы для поисковиков и превью ссылок.
   Своё description из front matter, иначе начало текста (до 160 знаков, до целого слова),
   а если текста нет (404) — общее описание сайта.
+  У вопросов — письмо читателя целиком: это первый абзац, как в voprosy-i-otvety/single.html.
   Заголовки, подписи к картинкам и звёздочки (оценки книг, разделители «Рассказиков») в описание не попадают.
 */ -}}
 {{- $text := .Description -}}
+{{- $isQuestion := and .IsPage (eq .Section "voprosy-i-otvety") -}}
 {{- if and (not $text) (ne .Kind "404") -}}
-  {{- $text = .Content | replaceRE `(?s)<(h[1-6]|figcaption|script|style)\b.*?</(h[1-6]|figcaption|script|style)>` " " -}}
+  {{- $text = .Content -}}
+  {{- if $isQuestion -}}{{- range findRE `(?s)^\s*<p>.*?</p>` $text 1 -}}{{- $text = . -}}{{- end -}}{{- end -}}
+  {{- $text = $text | replaceRE `(?s)<(h[1-6]|figcaption|script|style)\b.*?</(h[1-6]|figcaption|script|style)>` " " -}}
   {{- $text = $text | replaceRE `<(/p|/li|/div|/blockquote|br|hr)\b[^>]*>` " " | plainify | htmlUnescape | replaceRE `\*{2,}` " " -}}
   {{- $text = $text | replaceRE `[\s\x{00A0}]+` " " | strings.TrimSpace -}}
-  {{- if gt (strings.RuneCount $text) 160 -}}
+  {{- if and (not $isQuestion) (gt (strings.RuneCount $text) 160) -}}
     {{- $text = substr $text 0 160 | replaceRE `\s+\S*$` "" | replaceRE `[\s,;:(«—–-]+$` "" -}}
     {{- /* после законченной фразы многоточие не нужно */ -}}
     {{- if not (findRE `[.!?…][)»”"]?$` $text) -}}{{- $text = printf "%s…" $text -}}{{- end -}}
