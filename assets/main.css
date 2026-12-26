@@ -1360,6 +1360,7 @@ main .home-hero__title {
 /* «читать дальше» — одинаково в дневнике и в ручных списках */
 .diary__more,
 .article-index :is(p, li) > a:last-child,
+.faq-topic__questions p > a:last-child,
 .diary-nav__label,
 .diary-nav__all {
   font-family: var(--sans);
@@ -1373,6 +1374,7 @@ main .home-hero__title {
 
 .diary__more:hover,
 .article-index :is(p, li) > a:last-child:hover,
+.faq-topic__questions p > a:last-child:hover,
 .diary-nav__all:hover {
   color: var(--ink);
 }
@@ -1621,7 +1623,8 @@ main .home-hero__title {
 }
 
 /* «читать дальше» стоит в конце анонса: на отдельную строку, отступ как у .diary__more */
-.article-index :is(p, li) > a:last-child {
+.article-index :is(p, li) > a:last-child,
+.faq-topic__questions p > a:last-child {
   display: block;
   width: fit-content;
   margin-top: clamp(1.2rem, 2vw, 1.5rem);
@@ -1857,7 +1860,7 @@ main .home-hero__title {
 
 .faq-topic__questions p {
   margin: 0;
-  padding-block: 1.1rem;
+  padding-block: 1.6rem 1.75rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--serif);
   font-size: clamp(1.4rem, 2.3vw, 1.75rem);
@@ -1875,13 +1878,9 @@ main .home-hero__title {
   border-bottom: 0;
 }
 
-.faq-topic__questions a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.faq-topic__questions a:hover {
-  color: var(--sage);
+/* отдельный блок: иначе Chrome растягивает последнюю строку вопроса перед «читать дальше» */
+.faq-topic__questions em {
+  display: block;
 }
 
 /* ---------- Question and answer ---------- */

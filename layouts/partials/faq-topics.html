@@ -1,15 +1,18 @@
 {{- /*
   Разбирает ручной список вопросов (_index.md): тема — абзац целиком из жирного текста,
-  под ней вопросы-ссылки. Возвращает intro (текст до первой темы) и topics: name, id, questions.
+  под ней вопросы-ссылки. Ссылка с вопроса переносится на «читать дальше» под ним, как в списке статей.
+  Возвращает intro (текст до первой темы) и topics: name, id, questions.
   Контекст — раздел voprosy-i-otvety.
 */ -}}
 {{- $heading := `(?s)<p[^>]*>\s*<(?:b|strong)>([^<]*)</(?:b|strong)>\s*</p>` -}}
+{{- $link := `(?s)<p>\s*(?:<em>)?<a ([^>]*)>(.*?)</a>(?:</em>)?\s*</p>` -}}
 {{- $break := "<!--faq-topic-->" -}}
 {{- $parts := split (replaceRE $heading $break .Content) $break -}}
 {{- $topics := slice -}}
 {{- range $i, $match := findRESubmatch $heading .Content -}}
   {{- $name := index $match 1 | htmlUnescape | strings.TrimSpace -}}
-  {{- $questions := index $parts (add $i 1) | safeHTML -}}
+  {{- $questions := index $parts (add $i 1) -}}
+  {{- $questions = replaceRE $link `<p><em>${2}</em> <a ${1}>читать дальше</a></p>` $questions | safeHTML -}}
   {{- $topics = $topics | append (dict "name" $name "id" (anchorize $name) "questions" $questions) -}}
 {{- end -}}
 {{- return dict "intro" (index $parts 0 | safeHTML) "topics" $topics -}}
