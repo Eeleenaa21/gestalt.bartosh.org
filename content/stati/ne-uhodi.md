@@ -1,5 +1,6 @@
 ---
 title: "Не уходи"
+seo_description: "О горе и чувстве вины тех, чей близкий покончил с собой."
 url: "/stati/ne-uhodi/"
 type: "post"
 draft: false

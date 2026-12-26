@@ -1,5 +1,6 @@
 ---
 title: "Синее с мягким, или Кики и Буба"
+seo_description: "О синестезии. Почему у букв и имён бывает цвет."
 url: "/stati/sinye-s-mjagkim-ili-kiki-i-buba/"
 type: "post"
 draft: false

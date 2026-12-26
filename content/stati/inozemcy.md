@@ -1,5 +1,6 @@
 ---
 title: "Иноземцы"
+no_description: true
 url: "/stati/inozemcy/"
 type: "post"
 draft: false

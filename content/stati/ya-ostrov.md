@@ -1,5 +1,6 @@
 ---
 title: Я — остров
+seo_description: "О цельности, разделении, свободе и о том, что связь с целым не исчезает."
 url: /stati/ya-ostrov/
 type: post
 draft: false

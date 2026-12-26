@@ -1,5 +1,6 @@
 ---
 title: "Рассказики"
+no_description: true
 slug: "rasskaziki"
 draft: false
 menu:

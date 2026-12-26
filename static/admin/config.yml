@@ -114,6 +114,8 @@ collections:
                 fields:
                   - { label: "Название в меню", name: "name", widget: "string", default: "Рассказики" }
                   - { label: "Порядок в меню (weight)", name: "weight", widget: "number", default: 6, value_type: "int" }
+          - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
+          - { label: "Без описания", name: "no_description", widget: "boolean", default: false, required: false, hint: "В превью ссылки будут только название и картинка, Google сам выберет фрагмент текста" }
           - { label: "Содержимое", name: "body", widget: "markdown" }
 
   # -------------------------------------------------------------
@@ -135,6 +137,8 @@ collections:
       - { label: "Заголовок статьи", name: "title", widget: "string" }
       - { label: "URL статьи", name: "url", widget: "string" }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
+      - { label: "Без описания", name: "no_description", widget: "boolean", default: false, required: false, hint: "В превью ссылки будут только название и картинка, Google сам выберет фрагмент текста" }
       - { label: "Содержимое статьи", name: "body", widget: "markdown" }
 
   - name: "sluchai-iz-praktiki"
@@ -161,6 +165,7 @@ collections:
       - { label: "URL случая", name: "url", widget: "string" }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
+      - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
       - { label: "Содержимое случая", name: "body", widget: "markdown" }
 
   - name: "voprosy-i-otvety"
@@ -180,6 +185,7 @@ collections:
       - { label: "Без заголовка", name: "notitle", widget: "boolean", required: false, default: true }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
+      - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся письмо читателя" }
       - { label: "Ответ на вопрос", name: "body", widget: "markdown" }
 
   - name: "chitatelskiy-dnevnik"

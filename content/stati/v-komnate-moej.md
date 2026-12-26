@@ -1,5 +1,6 @@
 ---
 title: В комнате моей
+seo_description: "Как сохранять баланс и наводить порядок в отношениях."
 url: /stati/v-komnate-moej/
 type: post
 draft: false

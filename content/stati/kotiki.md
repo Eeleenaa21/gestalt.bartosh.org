@@ -1,5 +1,6 @@
 ---
 title: Котики
+no_description: true
 url: /stati/kotiki/
 draft: false
 weight: 3

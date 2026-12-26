@@ -1,5 +1,6 @@
 ---
 title: Вопросы и ответы
+seo_description: "Ответы психолога об отношениях, детях, кризисах и горе, самооценке и тревожности."
 url: /voprosy-i-otvety/
 draft: false
 weight: 0

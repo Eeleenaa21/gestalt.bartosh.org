@@ -1,11 +1,13 @@
 {{- /*
   Описание страницы для поисковиков и превью ссылок.
-  Своё description из front matter, иначе начало текста (до 160 знаков, до целого слова),
+  seo_description из front matter (на самой странице не видно), иначе description,
+  иначе начало текста (до 160 знаков, до целого слова),
   а если текста нет (404) — общее описание сайта.
   У вопросов — письмо читателя целиком: это первый абзац, как в voprosy-i-otvety/single.html.
+  С no_description: true описания нет совсем: возвращается пустая строка, head.html не выводит теги.
   Заголовки, подписи к картинкам и звёздочки (оценки книг, разделители «Рассказиков») в описание не попадают.
 */ -}}
-{{- $text := .Description -}}
+{{- $text := .Params.seo_description | default .Description -}}
 {{- $isQuestion := and .IsPage (eq .Section "voprosy-i-otvety") -}}
 {{- if and (not $text) (ne .Kind "404") -}}
   {{- $text = .Content -}}
@@ -19,4 +21,4 @@
     {{- if not (findRE `[.!?…][)»”"]?$` $text) -}}{{- $text = printf "%s…" $text -}}{{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return ($text | default .Site.Params.description) -}}
+{{- return (cond (eq .Params.no_description true) "" ($text | default .Site.Params.description)) -}}

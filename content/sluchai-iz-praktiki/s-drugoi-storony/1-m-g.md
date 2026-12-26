@@ -1,5 +1,6 @@
 ---
 title: М.Г., жен.
+seo_description: "Монолог женщины, в голове у которой не умолкают упрёки и советы родных: какой быть и как жить. Из цикла «С другой стороны»."
 url: /sluchai-iz-praktiki/s-drugoi-storony/1-m-g/
 draft: false
 weight: 12
