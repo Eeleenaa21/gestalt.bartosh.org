@@ -705,6 +705,10 @@ main .home-hero__title {
   border-left: 0;
 }
 
+.service:last-child {
+  padding-right: 0;
+}
+
 .service__name {
   margin: 0 0 1rem;
   font-size: clamp(1.6rem, 2.6vw, 2.1rem);
