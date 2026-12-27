@@ -2,7 +2,7 @@
 title: "Камешки в океан"
 url: "/sluchai-iz-praktiki/kameshki-v-okean/"
 draft: false
-weight: 2
+weight: 10
 ---
 
 Клиентка с онкологией. 40 лет, замужем, 2 детей. Была операция, 2 химиотерапии, предстоит ещё одна.\

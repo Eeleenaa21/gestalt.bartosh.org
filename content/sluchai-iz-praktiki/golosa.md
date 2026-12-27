@@ -2,7 +2,7 @@
 title: Голоса
 url: /sluchai-iz-praktiki/golosa/
 draft: false
-weight: 8
+weight: 4
 ---
 
 \- Я постоянно слышу в своей голове голоса.

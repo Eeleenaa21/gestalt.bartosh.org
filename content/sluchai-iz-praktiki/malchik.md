@@ -2,7 +2,7 @@
 title: "Мальчик"
 url: "/sluchai-iz-praktiki/malchik/"
 draft: false
-weight: 3
+weight: 9
 ---
 
 *Приходит взрослый и говорит: Мне плохо, у меня болит душа, я горюю, я не могу смириться с
