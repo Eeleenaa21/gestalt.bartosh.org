@@ -137,6 +137,7 @@ collections:
       - { label: "Заголовок статьи", name: "title", widget: "string" }
       - { label: "URL статьи", name: "url", widget: "string" }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Порядок (weight)", name: "weight", widget: "number", required: false, value_type: "int", hint: "Место среди ссылок «предыдущая» и «следующая»: от меньшего числа к большему. Если пусто, статья встанет в конец. В список на странице раздела статью нужно добавить отдельно" }
       - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
       - { label: "Без описания", name: "no_description", widget: "boolean", default: false, required: false, hint: "В превью ссылки будут только название и картинка, Google сам выберет фрагмент текста" }
       - { label: "Содержимое статьи", name: "body", widget: "markdown" }
@@ -160,11 +161,12 @@ collections:
       path:
         widget: string
         label: 'Путь'
+        hint: "Для обычного случая поставьте косую черту: /. Для части цикла — папку цикла: s-drugoi-storony или spasenie-na-vodah. У готовых записей не менять"
     fields:
       - { label: "Заголовок случая", name: "title", widget: "string" }
       - { label: "URL случая", name: "url", widget: "string" }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
+      - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int", hint: "Место среди ссылок «предыдущий» и «следующий»: от меньшего числа к большему. Новый случай ставится первым: число на единицу меньше, чем у верхнего. После 1 идёт -1, ноль не ставьте. У новой части цикла число больше, чем у последней части. В список на странице раздела случай нужно добавить отдельно" }
       - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
       - { label: "Содержимое случая", name: "body", widget: "markdown" }
 
@@ -184,7 +186,7 @@ collections:
       - { label: "URL вопроса", name: "url", widget: "string" }
       - { label: "Без заголовка", name: "notitle", widget: "boolean", required: false, default: true }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
+      - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int", hint: "Место среди ссылок «предыдущий» и «следующий»: от меньшего числа к большему. Чтобы вопрос встал в конец, поставьте число больше, чем у последнего. В список на странице раздела вопрос нужно добавить отдельно" }
       - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся письмо читателя" }
       - { label: "Ответ на вопрос", name: "body", widget: "markdown" }
 
@@ -203,5 +205,5 @@ collections:
       - { label: "Заголовок записи", name: "title", widget: "string" }
       - { label: "URL записи", name: "url", widget: "string" }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int" }
+      - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int", hint: "Записи идут от меньшего числа к большему. Чтобы новая запись встала первой, поставьте на единицу меньше, чем у верхней. После 1 идёт -1, ноль не ставьте: с ним запись уйдёт в конец" }
       - { label: "Запись дневника", name: "body", widget: "markdown" }
