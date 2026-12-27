@@ -1,12 +1,12 @@
 ---
-title: "Читательский дневник"
-description: "Заметки о прочитанных книгах"
-url: "/chitatelskiy-dnevnik/"
+title: Читательский дневник
+description: Заметки о прочитанных книгах
+url: /chitatelskiy-dnevnik/
 draft: false
-weight: 0
+weight: -2
 menu:
   main:
-    name: "Читательский дневник"
+    name: Читательский дневник
     weight: 7
 ---
 
