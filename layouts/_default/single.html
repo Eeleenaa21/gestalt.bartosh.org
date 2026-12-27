@@ -2,14 +2,6 @@
 {{ if and .File (eq .File.Path "obo-mne.md") }}
   {{ partial "about.html" . }}
 {{ else }}
-  <article class="container single-page">
-    <header class="page-heading">
-      {{ if not .Params.notitle }}<h2>{{ .Title }}</h2>{{ end }}
-      {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
-    </header>
-    <div class="content-block">
-      {{ .Content }}
-    </div>
-  </article>
+  {{ partial "page.html" . }}
 {{ end }}
 {{ end }}

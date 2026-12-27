@@ -1,0 +1,17 @@
+{{- /*
+  Запасной шаблон: страница или раздел, для которых нет своего.
+  Оформление как у статьи, но без навигации и буквицы.
+  Картинкам — размеры файла, чтобы текст не прыгал при загрузке.
+*/ -}}
+{{- $content := .Content -}}
+{{- range findRE `<img[^>]*>` .Content -}}
+  {{- $content = replace $content . (partial "case-img.html" .) -}}
+{{- end }}
+<article class="article">
+  <header class="article__head">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="content-block">
+    {{ $content | safeHTML }}
+  </div>
+</article>
