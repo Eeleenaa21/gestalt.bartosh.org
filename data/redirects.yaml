@@ -1,0 +1,208 @@
+# Перенаправления со старых адресов сайта на Jimdo.
+# from — старый адрес, to — новый; после # в новом адресе — раздел страницы.
+# Каждая часть старого адреса между косыми чертами не длиннее 255 байт
+# (кириллическая буква — 2 байта), иначе сборка на GitHub упадёт.
+
+# Обо мне
+- from: /обо-мне/
+  to: /obo-mne/
+- from: /обо-мне/хельсинки-финляндия/
+  to: /
+
+# Статьи
+- from: /статьи/
+  to: /stati/
+- from: /статьи/что-такое-гештальт-терапия/
+  to: /stati/chto-takoe-gestalt-terapiya/
+- from: /статьи/оно-наступит/
+  to: /stati/ono-nastupit/
+- from: /статьи/котики/
+  to: /stati/kotiki/
+- from: /статьи/я-остров/
+  to: /stati/ya-ostrov/
+- from: /статьи/тоже-человек/
+  to: /stati/takzhe-chelovek/
+- from: /статьи/в-комнате-моей/
+  to: /stati/v-komnate-moej/
+- from: /статьи/о-травме/
+  to: /stati/o-travme/
+- from: /статьи/приказано-выжить-письмо-счастья-родителям-подростков/
+  to: /stati/prikazano-vyzhit/
+- from: /статьи/депрессия-глазами-психолога/
+  to: /stati/depressiya-glazami-psihologa/
+- from: /статьи/депрессия-глазами-психолога-2-что-делать/
+  to: /stati/depressiya-glazami-psihologa-2-chto-delat/
+- from: /статьи/материнство-о-чём-не-пишут-в-глянцевых-журналах/
+  to: /stati/materinstvo/
+- from: /статьи/найти-сообщника/
+  to: /stati/najti-soobshchnika/
+- from: /статьи/поговорить/
+  to: /stati/pogovorit/
+- from: /статьи/не-уходи/
+  to: /stati/ne-uhodi/
+- from: /статьи/я-буду-продолжать/
+  to: /stati/ya-budu-prodolzhat/
+- from: /статьи/я-боюсь-летать/
+  to: /stati/ya-boyus-letat/
+- from: /статьи/прописные-истины-памятка-клиенту/
+  to: /stati/propisnye-istiny-pamyatka-klientu/
+- from: /статьи/прописные-истины-памятка-клиенту/групповая-терапия/
+  to: /  # пары нет, на главную
+- from: /статьи/прописные-истины-памятка-клиенту/терапия-по-скайпу/
+  to: /  # пары нет, на главную
+- from: /статьи/прописные-истины-памятка-клиенту/терапия-с-лгбт/
+  to: /stati/propisnye-istiny-pamyatka-klientu/#мои-клиенты
+- from: /статьи/прописные-истины-памятка-клиенту/за-что-платить/
+  to: /stati/propisnye-istiny-pamyatka-klientu/#за-что-платить
+- from: /статьи/прописные-истины-памятка-клиенту/встреча/
+  to: /stati/propisnye-istiny-pamyatka-klientu/#встреча
+- from: /статьи/играющий-терапевт/
+  to: /stati/igryaushchiy-terapevt/
+- from: /статьи/бессилие/
+  to: /stati/bessilie/
+- from: /статьи/иноземцы/
+  to: /stati/inozemcy/
+- from: /статьи/я-здесь-манифест/
+  to: /  # пары нет, на главную
+- from: /статьи/синее-с-мягким-или-кики-и-буба/
+  to: /stati/sinye-s-mjagkim-ili-kiki-i-buba/
+
+# Случаи из практики
+- from: /случаи-из-практики/
+  to: /sluchai-iz-praktiki/
+- from: /случаи-из-практики/я-тебя-прощаю/
+  to: /sluchai-iz-praktiki/ya-tebya-proshchayu/
+- from: /случаи-из-практики/камешки-в-океан/
+  to: /sluchai-iz-praktiki/kameshki-v-okean/
+- from: /случаи-из-практики/мальчик/
+  to: /sluchai-iz-praktiki/malchik/
+- from: /случаи-из-практики/бегемототерапия/
+  to: /sluchai-iz-praktiki/begemototerapia/
+- from: /случаи-из-практики/не-скажу/
+  to: /sluchai-iz-praktiki/ne-skazhu/
+- from: /случаи-из-практики/спасение-на-водах-а-также-в-горах-и-небесах/
+  to: /sluchai-iz-praktiki/spasenie-na-vodah/
+- from: /случаи-из-практики/спасение-на-водах-а-также-в-горах-и-небесах/акула-и-лифт/
+  to: /sluchai-iz-praktiki/spasenie-na-vodah/akula-i-lift/
+- from: /случаи-из-практики/спасение-на-водах-а-также-в-горах-и-небесах/ловкий-и-быстрый/
+  to: /sluchai-iz-praktiki/spasenie-na-vodah/lovkiy-i-bystryy/
+- from: /случаи-из-практики/спасение-на-водах-а-также-в-горах-и-небесах/чёртово-колесо-и-полёты/
+  to: /sluchai-iz-praktiki/spasenie-na-vodah/chertovo-koleso-i-polety/
+- from: /случаи-из-практики/ничего-особенного/
+  to: /sluchai-iz-praktiki/nichego-osobennogo/
+- from: /случаи-из-практики/голоса/
+  to: /sluchai-iz-praktiki/golosa/
+- from: /случаи-из-практики/маркиза-ангелов/
+  to: /sluchai-iz-praktiki/markiza-angelov/
+- from: /случаи-из-практики/вероника-решает-улететь/
+  to: /sluchai-iz-praktiki/veronika-reshaet-uletet/
+- from: /случаи-из-практики/с-другой-стороны/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/
+- from: /случаи-из-практики/с-другой-стороны/1-м-г/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/1-m-g/
+- from: /случаи-из-практики/с-другой-стороны/2-н/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/2-n/
+- from: /случаи-из-практики/с-другой-стороны/3-г/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/3-g/
+- from: /случаи-из-практики/с-другой-стороны/4-м-к/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/4-m-k/
+- from: /случаи-из-практики/с-другой-стороны/5-а-п/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/5-a-p/
+- from: /случаи-из-практики/с-другой-стороны/6-п/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/6-p/
+- from: /случаи-из-практики/с-другой-стороны/7-п/
+  to: /sluchai-iz-praktiki/s-drugoi-storony/7-p/
+
+# Вопросы и ответы
+- from: /вопросы-и-ответы/
+  to: /voprosy-i-otvety/
+- from: /вопросы-и-ответы/отношения/
+  to: /voprosy-i-otvety/#отношения
+- from: /вопросы-и-ответы/дети/
+  to: /voprosy-i-otvety/#дети
+- from: /вопросы-и-ответы/взрослые-дети/
+  to: /voprosy-i-otvety/#взрослые-дети
+- from: /вопросы-и-ответы/кризисы-травмы-горе/
+  to: /voprosy-i-otvety/#кризисы-травмы-горе
+- from: /вопросы-и-ответы/самооценка/
+  to: /voprosy-i-otvety/#самооценка
+- from: /вопросы-и-ответы/что-со-мной/
+  to: /voprosy-i-otvety/#что-со-мной
+- from: /вопросы-и-ответы/тревожность/
+  to: /voprosy-i-otvety/#тревожность
+- from: /вопросы-и-ответы/разное/
+  to: /voprosy-i-otvety/#разное
+
+# Рассказики
+- from: /рассказики/
+  to: /rasskaziki/
+- from: /рассказики/страница-1/
+  to: /rasskaziki/
+- from: /рассказики/страница-2/
+  to: /rasskaziki/
+- from: /рассказики/страница-3/
+  to: /rasskaziki/
+
+# Читательский дневник
+- from: /читательский-дневник/
+  to: /chitatelskiy-dnevnik/
+- from: /читательский-дневник/2014/
+  to: /chitatelskiy-dnevnik/2014/
+- from: /читательский-дневник/январь-2015/
+  to: /chitatelskiy-dnevnik/yanvar-2015/
+- from: /читательский-дневник/февраль-2015/
+  to: /chitatelskiy-dnevnik/fevral-2015/
+- from: /читательский-дневник/март-2015/
+  to: /chitatelskiy-dnevnik/mart-2015/
+- from: /читательский-дневник/апрель-2015/
+  to: /chitatelskiy-dnevnik/aprel-2015/
+- from: /читательский-дневник/май-2015/
+  to: /chitatelskiy-dnevnik/maj-2015/
+- from: /читательский-дневник/лето-2015/
+  to: /chitatelskiy-dnevnik/leto-2015/
+- from: /читательский-дневник/сентябрь-2015/
+  to: /chitatelskiy-dnevnik/sentyabr-2015/
+- from: /читательский-дневник/2016/
+  to: /chitatelskiy-dnevnik/2016/
+- from: /читательский-дневник/2017/
+  to: /chitatelskiy-dnevnik/2017/
+- from: /читательский-дневник/2018/
+  to: /chitatelskiy-dnevnik/2018/
+- from: /читательский-дневник/2019/
+  to: /chitatelskiy-dnevnik/2019/
+- from: /читательский-дневник/2020/
+  to: /chitatelskiy-dnevnik/2020/
+- from: /читательский-дневник/2021/
+  to: /chitatelskiy-dnevnik/2021/
+- from: /читательский-дневник/2022/
+  to: /chitatelskiy-dnevnik/2022/
+- from: /читательский-дневник/2023/
+  to: /chitatelskiy-dnevnik/2023/
+- from: /читательский-дневник/2024/
+  to: /chitatelskiy-dnevnik/2024/
+
+# Ссылки
+- from: /ссылки/
+  to: /  # пары нет, на главную
+
+# Блог
+- from: /2015/09/30/новая-статья-блога/
+  to: /stati/propisnye-istiny-pamyatka-klientu/
+- from: /2015/10/06/терапия-с-лгбт/
+  to: /stati/propisnye-istiny-pamyatka-klientu/#мои-клиенты
+- from: /2015/10/08/за-что-платить/
+  to: /stati/propisnye-istiny-pamyatka-klientu/#за-что-платить
+- from: /2015/10/10/сегодня-всемирный-день-психического-здоровья/
+  to: /  # пары нет, на главную
+- from: /2015/12/10/я-здесь/
+  to: /  # пары нет, на главную
+- from: /2015/12/28/читательский-дневник/
+  to: /chitatelskiy-dnevnik/
+- from: /2016/01/14/депрессия-глазами-психолога-2-что-делать/
+  to: /stati/depressiya-glazami-psihologa-2-chto-delat/
+- from: /2016/01/18/иноземцы/
+  to: /stati/inozemcy/
+- from: /2016/02/25/поговорить/
+  to: /stati/pogovorit/
+- from: /2016/04/17/я-буду-продолжать/
+  to: /stati/ya-budu-prodolzhat/
