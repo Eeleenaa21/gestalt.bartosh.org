@@ -1,0 +1,28 @@
+{{- /*
+  Страницы перехода со старых адресов сайта (Jimdo) на новые, по таблице data/redirects.yaml.
+  Вызывается один раз, из layouts/index.html. Это ресурсы, а не страницы Hugo,
+  поэтому в sitemap, списки и меню они не попадают.
+  Если целевой страницы нет, сборка предупреждает, но не останавливается.
+*/ -}}
+{{- range hugo.Data.redirects }}
+  {{- $path := index (split .to "#") 0 }}
+  {{- if not (site.GetPage $path) }}
+    {{- warnf "data/redirects.yaml: нет страницы %s, на неё ведёт старый адрес %s" .to .from }}
+  {{- end }}
+  {{- $url := .to | absURL | htmlEscape }}
+  {{- $canonical := $path | absURL | htmlEscape }}
+  {{- $html := printf `<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Страница переехала</title>
+  <link rel="canonical" href="%s">
+  <meta http-equiv="refresh" content="0; url=%s">
+</head>
+<body>
+  <p>Страница переехала: <a href="%s">%s</a></p>
+</body>
+</html>
+` $canonical $url $url $url }}
+  {{- (resources.FromString (printf "%sindex.html" (strings.TrimPrefix "/" .from)) $html).Publish }}
+{{- end -}}
