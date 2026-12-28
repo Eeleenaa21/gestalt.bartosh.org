@@ -1130,36 +1130,8 @@ main .home-hero__title {
 }
 
 /* ==========================================================================
-   Inner pages (interim styling until stage 5)
+   Inner pages: page text
    ========================================================================== */
-
-.single-page,
-.intro {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding: clamp(3rem, 7vw, 5rem) var(--gutter) var(--space-section);
-}
-
-.page-heading {
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.page-heading h1,
-.page-heading h2 {
-  margin: 0;
-  font-size: clamp(2.3rem, 5vw, 3.4rem);
-  line-height: 1.08;
-}
-
-.page-description {
-  margin: 0.9rem 0 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: var(--muted);
-}
 
 .content-block {
   text-wrap: pretty;
