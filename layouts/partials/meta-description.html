@@ -5,11 +5,13 @@
   а если текста нет (404) — общее описание сайта.
   У вопросов — письмо читателя целиком: это первый абзац, как в voprosy-i-otvety/single.html.
   С no_description: true описания нет совсем: возвращается пустая строка, head.html не выводит теги.
+  У записи дневника без своего описания его тоже нет: фрагмент текста выбирает сам поисковик.
   Заголовки, подписи к картинкам и звёздочки (оценки книг, разделители «Рассказиков») в описание не попадают.
 */ -}}
 {{- $text := .Params.seo_description | default .Description -}}
 {{- $isQuestion := and .IsPage (eq .Section "voprosy-i-otvety") -}}
-{{- if and (not $text) (ne .Kind "404") -}}
+{{- $none := or (eq .Params.no_description true) (and .IsPage (eq .Section "chitatelskiy-dnevnik") (not $text)) -}}
+{{- if and (not $text) (not $none) (ne .Kind "404") -}}
   {{- $text = .Content -}}
   {{- if $isQuestion -}}{{- range findRE `(?s)^\s*<p>.*?</p>` $text 1 -}}{{- $text = . -}}{{- end -}}{{- end -}}
   {{- $text = $text | replaceRE `(?s)<(h[1-6]|figcaption|script|style)\b.*?</(h[1-6]|figcaption|script|style)>` " " -}}
@@ -21,4 +23,4 @@
     {{- if not (findRE `[.!?…][)»”"]?$` $text) -}}{{- $text = printf "%s…" $text -}}{{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return (cond (eq .Params.no_description true) "" ($text | default .Site.Params.description)) -}}
+{{- return (cond $none "" ($text | default .Site.Params.description)) -}}

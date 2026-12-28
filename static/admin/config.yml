@@ -38,7 +38,7 @@ collections:
                 fields:
                   - { label: "Название в меню", name: "name", widget: "string", default: "Главная" }
                   - { label: "Порядок в меню", name: "weight", widget: "number", default: 1, value_type: "int" }
-          - { label: "Описание (SEO)", name: "description", widget: "string", required: false }
+          - { label: "Описание для поиска и ссылок", name: "description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, будет «Семейный консультант, гештальт-терапевт»" }
           - { label: "Представление (крупный заголовок)", name: "intro", widget: "string", hint: "Знаки ** на сайте не видны и текст не выделяют" }
           - { label: "Где живу (под представлением)", name: "intro_location", widget: "string" }
           - { label: "Фотография", name: "photo", widget: "image" }
@@ -92,7 +92,7 @@ collections:
                 fields:
                   - { label: "Название в меню", name: "name", widget: "string", default: "Обо мне" }
                   - { label: "Порядок в меню (weight)", name: "weight", widget: "number", default: 2, value_type: "int" }
-          - { label: "Описание (SEO)", name: "description", widget: "string", required: false }
+          - { label: "Описание для поиска и ссылок", name: "description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
           - { label: "Содержимое", name: "body", widget: "markdown" }
 
       - file: "content/rasskaziki.md"
@@ -206,4 +206,5 @@ collections:
       - { label: "URL записи", name: "url", widget: "string" }
       - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int", hint: "Записи идут от меньшего числа к большему. Чтобы новая запись встала первой, поставьте на единицу меньше, чем у верхней. После 1 идёт -1, ноль не ставьте: с ним запись уйдёт в конец" }
+      - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, Google сам выберет фрагмент текста, а в превью будут только название и картинка" }
       - { label: "Запись дневника", name: "body", widget: "markdown" }
