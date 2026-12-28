@@ -32,8 +32,8 @@
 <meta name="twitter:image" content="{{ $image }}">
 <meta name="twitter:image:alt" content="{{ $imageAlt }}">
 {{ partial "seo-json-ld.html" . }}
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
 <link rel="preload" href="/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "main.css" | minify | fingerprint }}
