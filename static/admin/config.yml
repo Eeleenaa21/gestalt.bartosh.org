@@ -9,7 +9,7 @@ media_folder: "static/images"
 public_folder: "/images"
 
 site_url: https://gestalt.bartosh.org/
-logo_url: /images/photo.png
+logo_url: /images/alena-bartosh.jpg
 
 collections:
 
