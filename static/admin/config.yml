@@ -120,11 +120,14 @@ collections:
 
   # -------------------------------------------------------------
   # 2. Папки, можно создавать новые записи)
+  # summary — подпись в списке админки. Настройки меню (menu.main) есть только
+  # у страниц разделов, поэтому «Главная страница раздела» выводится только у них
   # -------------------------------------------------------------
 
   - name: "stati"
     label: "Статьи"
     folder: "content/stati"
+    summary: "{{menu.main.name | ternary('Главная страница раздела «', '')}}{{title}}{{menu.main.name | ternary('»', '')}}"
     create: true
     slug: "{{slug}}"
     sortable_fields:
@@ -145,6 +148,7 @@ collections:
   - name: "sluchai-iz-praktiki"
     label: "Случаи из практики"
     folder: "content/sluchai-iz-praktiki"
+    summary: "{{menu.main.name | ternary('Главная страница раздела «', '')}}{{title}}{{menu.main.name | ternary('»', '')}}"
     create: true
     slug: "{{slug}}"
     sortable_fields:
@@ -173,6 +177,7 @@ collections:
   - name: "voprosy-i-otvety"
     label: "Вопросы и ответы"
     folder: "content/voprosy-i-otvety"
+    summary: "{{menu.main.name | ternary('Главная страница раздела «', '')}}{{title}}{{menu.main.name | ternary('»', '')}}"
     create: true
     slug: "{{slug}}"
     sortable_fields:
@@ -193,6 +198,7 @@ collections:
   - name: "chitatelskiy-dnevnik"
     label: "Читательский дневник"
     folder: "content/chitatelskiy-dnevnik"
+    summary: "{{menu.main.name | ternary('Главная страница раздела «', '')}}{{title}}{{menu.main.name | ternary('»', '')}}"
     create: true
     slug: "{{slug}}"
     sortable_fields:
