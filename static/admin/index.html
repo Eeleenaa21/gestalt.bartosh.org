@@ -20,5 +20,53 @@
       })
       .catch(err => console.error('Не удалось загрузить стили для превью Decap CMS:', err));
   </script>
+  <style>
+    .page-preview { position: fixed; right: 18px; bottom: 18px; z-index: 1; display: flex; flex-direction: column; background: #fff; border-radius: 5px; box-shadow: 0 2px 6px rgba(68, 74, 87, .15); overflow: hidden; }
+    .page-preview header { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #dfdfe3; }
+    .page-preview h2 { margin: 0; font-size: 22px; line-height: 37px; color: #313d3e; }
+    .page-preview p { flex: 1; margin: 0; font-size: 13px; color: #798291; }
+    .page-preview a { padding: 0 20px; border-radius: 5px; background: #3a69c7; color: #fff; font-size: 14px; font-weight: 500; line-height: 36px; text-decoration: none; }
+    .page-preview iframe { flex: 1; width: 100%; border: 0; }
+  </style>
+  <script>
+    // Разделы из одной страницы: справа от меню вместо списка из одной строки — страница с сайта и кнопка «Редактировать».
+    // Имя раздела и имя файла в config.yml должны совпадать. На узком экране (меню сверху) остаётся обычный список.
+    const singlePages = {
+      'home': { title: 'Главная', url: '/' },
+      'obo-mne': { title: 'Обо мне', url: '/obo-mne/' },
+      'rasskaziki': { title: 'Рассказики', url: '/rasskaziki/' },
+    };
+    let preview = null;
+    const buildPreview = name => {
+      const { title, url } = singlePages[name];
+      const el = document.createElement('section');
+      el.className = 'page-preview';
+      el.dataset.name = name;
+      el.innerHTML = `<header><h2>${title}</h2><p>Так страница выглядит на сайте. Новые правки появятся здесь через пару минут после публикации</p>`
+        + `<a href="#/collections/${name}/entries/${name}">Редактировать</a></header>`
+        + `<iframe title="${title}: просмотр" src="${url}?preview=${Date.now()}"></iframe>`;
+      const frame = el.querySelector('iframe');
+      // ссылки внутри просмотра не работают, чтобы не уйти со страницы
+      frame.addEventListener('load', () => frame.contentDocument.addEventListener('click', event => {
+        if (event.target.closest('a')) event.preventDefault();
+      }, true));
+      return el;
+    };
+    const updatePreview = () => {
+      const name = Object.keys(singlePages).find(name => location.hash === `#/collections/${name}`);
+      const link = name && window.innerWidth >= 800 && document.querySelector(`aside a[href="#/collections/${name}"]`);
+      if (!link) { if (preview) preview.remove(); preview = null; return; }
+      if (!preview || preview.dataset.name !== name) {
+        if (preview) preview.remove();
+        preview = document.body.appendChild(buildPreview(name));
+      }
+      const menu = link.closest('aside').getBoundingClientRect();
+      preview.style.left = `${menu.right + 30}px`;
+      preview.style.top = `${menu.top}px`;
+    };
+    window.addEventListener('hashchange', updatePreview);
+    window.addEventListener('resize', updatePreview);
+    new MutationObserver(updatePreview).observe(document.body, { childList: true, subtree: true });
+  </script>
 </body>
 </html>

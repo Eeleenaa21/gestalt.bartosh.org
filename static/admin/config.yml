@@ -13,11 +13,15 @@ logo_url: /images/alena-bartosh.jpg
 
 collections:
 
-  # -------------------------------------------------------------
-  # 1. Одиночные страницы (с настройками меню)
-  # -------------------------------------------------------------
-  - name: "pages"
-    label: "Страницы"
+  # Порядок разделов — как в меню сайта.
+  # Одиночные страницы («Главная», «Обо мне», «Рассказики») — отдельные разделы из одного файла,
+  # остальные разделы — папки, в них можно создавать новые записи
+  # summary — подпись в списке админки. Настройки меню (menu.main) есть только
+  # у страниц разделов, поэтому «Главная страница раздела» выводится только у них
+  # Страницы циклов в «Случаях из практики» отмечены полем cycle: true в своём _index.md
+
+  - name: "home"
+    label: "Главная"
     files:
       - file: "content/_index.md"
         label: "Главная"
@@ -73,6 +77,9 @@ collections:
           - { label: "Почта — вступление", name: "email_intro", widget: "string" }
           - { label: "Электронная почта", name: "email", widget: "string" }
 
+  - name: "obo-mne"
+    label: "Обо мне"
+    files:
       - file: "content/obo-mne.md"
         label: "Обо мне"
         name: "obo-mne"
@@ -94,36 +101,6 @@ collections:
                   - { label: "Порядок в меню (weight)", name: "weight", widget: "number", default: 2, value_type: "int" }
           - { label: "Описание для поиска и ссылок", name: "description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
           - { label: "Содержимое", name: "body", widget: "markdown" }
-
-      - file: "content/rasskaziki.md"
-        label: "Рассказики"
-        name: "rasskaziki"
-        fields:
-          - { label: "Заголовок", name: "title", widget: "string" }
-          - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
-          - { label: "URL страницы", name: "url", widget: "string", default: "/rasskaziki/", required: false }
-          - label: "Настройки меню"
-            name: "menu"
-            widget: "object"
-            required: false
-            fields:
-              - label: "Главное меню"
-                name: "main"
-                widget: "object"
-                required: false
-                fields:
-                  - { label: "Название в меню", name: "name", widget: "string", default: "Рассказики" }
-                  - { label: "Порядок в меню (weight)", name: "weight", widget: "number", default: 6, value_type: "int" }
-          - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
-          - { label: "Без описания", name: "no_description", widget: "boolean", default: false, required: false, hint: "В превью ссылки будут только название и картинка, Google сам выберет фрагмент текста" }
-          - { label: "Содержимое", name: "body", widget: "markdown" }
-
-  # -------------------------------------------------------------
-  # 2. Папки, можно создавать новые записи)
-  # summary — подпись в списке админки. Настройки меню (menu.main) есть только
-  # у страниц разделов, поэтому «Главная страница раздела» выводится только у них
-  # Страницы циклов в «Случаях из практики» отмечены полем cycle: true в своём _index.md
-  # -------------------------------------------------------------
 
   - name: "stati"
     label: "Статьи"
@@ -195,6 +172,32 @@ collections:
       - { label: "Порядок (weight)", name: "weight", widget: "number", default: 1, value_type: "int", hint: "Место среди ссылок «предыдущий» и «следующий»: от меньшего числа к большему. Чтобы вопрос встал в конец, поставьте число больше, чем у последнего. В список на странице раздела вопрос нужно добавить отдельно" }
       - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся письмо читателя" }
       - { label: "Ответ на вопрос", name: "body", widget: "markdown" }
+
+  - name: "rasskaziki"
+    label: "Рассказики"
+    files:
+      - file: "content/rasskaziki.md"
+        label: "Рассказики"
+        name: "rasskaziki"
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Черновик", name: "draft", widget: "boolean", default: false, required: false }
+          - { label: "URL страницы", name: "url", widget: "string", default: "/rasskaziki/", required: false }
+          - label: "Настройки меню"
+            name: "menu"
+            widget: "object"
+            required: false
+            fields:
+              - label: "Главное меню"
+                name: "main"
+                widget: "object"
+                required: false
+                fields:
+                  - { label: "Название в меню", name: "name", widget: "string", default: "Рассказики" }
+                  - { label: "Порядок в меню (weight)", name: "weight", widget: "number", default: 6, value_type: "int" }
+          - { label: "Описание для поиска и ссылок", name: "seo_description", widget: "string", required: false, hint: "Краткое описание для Google и превью ссылок, на странице не видно. Если пусто, берётся начало текста" }
+          - { label: "Без описания", name: "no_description", widget: "boolean", default: false, required: false, hint: "В превью ссылки будут только название и картинка, Google сам выберет фрагмент текста" }
+          - { label: "Содержимое", name: "body", widget: "markdown" }
 
   - name: "chitatelskiy-dnevnik"
     label: "Читательский дневник"
