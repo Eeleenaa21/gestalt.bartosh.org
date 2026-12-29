@@ -122,6 +122,7 @@ collections:
   # 2. Папки, можно создавать новые записи)
   # summary — подпись в списке админки. Настройки меню (menu.main) есть только
   # у страниц разделов, поэтому «Главная страница раздела» выводится только у них
+  # Страницы циклов в «Случаях из практики» отмечены полем cycle: true в своём _index.md
   # -------------------------------------------------------------
 
   - name: "stati"
@@ -148,7 +149,7 @@ collections:
   - name: "sluchai-iz-praktiki"
     label: "Случаи из практики"
     folder: "content/sluchai-iz-praktiki"
-    summary: "{{menu.main.name | ternary('Главная страница раздела «', '')}}{{title}}{{menu.main.name | ternary('»', '')}}"
+    summary: "{{menu.main.name | ternary('Главная страница раздела «', '')}}{{cycle | ternary('Главная страница цикла «', '')}}{{title}}{{menu.main.name | ternary('»', '')}}{{cycle | ternary('»', '')}}"
     create: true
     slug: "{{slug}}"
     sortable_fields:
