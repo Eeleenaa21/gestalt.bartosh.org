@@ -1197,7 +1197,7 @@ main .home-hero__title {
 }
 
 /* portrait inserted in page text */
-.content-block img:is([src$="alena-bartosh.jpg"], [src$="photo.png"]) {
+.content-block img[src$="alena-bartosh.jpg"] {
   float: right;
   width: 11rem;
   max-width: 40%;
@@ -1205,7 +1205,7 @@ main .home-hero__title {
   filter: saturate(0.88);
 }
 
-.content-block p:has(img:is([src$="alena-bartosh.jpg"], [src$="photo.png"])) + blockquote {
+.content-block p:has(img[src$="alena-bartosh.jpg"]) + blockquote {
   float: right;
   clear: right;
   width: 11rem;
